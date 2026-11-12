@@ -1,5 +1,8 @@
 package com.tmc.tanzaniamusiccharts.repository;
 
+import com.tmc.tanzaniamusiccharts.entity.CollectionLog;
+import org.springframework.data.jpa.repository.JpaRepository;
+
 public class CollectionLogRepository {
     
 }
