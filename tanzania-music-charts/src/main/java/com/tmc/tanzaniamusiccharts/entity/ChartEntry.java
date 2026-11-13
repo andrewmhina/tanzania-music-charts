@@ -3,6 +3,7 @@ package com.tmc.tanzaniamusiccharts.entity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.Check;
 
 @Entity 
 @Table(name = "chart_entries")
