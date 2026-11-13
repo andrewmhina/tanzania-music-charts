@@ -26,6 +26,10 @@ public class ChartEntry {
     @JoinColumn(name = "video_id")
     private Video video;
 
+    @ManyToOne 
+    @JoinColumn(name = "artist_id")
+    private Artist artist;
+
     @Column(nullable = false)
     private Integer rank;
 }
