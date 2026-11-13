@@ -9,6 +9,10 @@ import org.hibernate.annotations.Check;
 @Table(name = "chart_entries")
 @Getter 
 @Setter
+@Check(constraints = 
+    "(video_id IS NOT NULL AND artist_id IS NULL) OR " +
+    "(video_id IS NULL AND artist_id IS NOT NULL)"
+)
 public class ChartEntry {
     @Id 
     @GeneratedValue(strategy = GenerationType.IDENTITY)
