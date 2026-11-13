@@ -44,6 +44,7 @@ public class ChartEntryService {
 
     // Save a chart entry
     public ChartEntry saveChartEntry(ChartEntry chartEntry) {
+        validateChartEntry(chartEntry);
         return chartEntryRepository.save(chartEntry);
     }
 
