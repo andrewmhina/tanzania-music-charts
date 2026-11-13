@@ -9,5 +9,45 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/videos")
 public class VideoController {
-    
+    private final VideoService videoService;
+
+    public VideoController(VideoService videoService) {
+        this.videoService = videoService;
+    }
+
+    // Get all videos
+    @GetMapping
+    public List<Video> getAllVideos() {
+        return videoService.getAllVideos();
+    }
+
+    // Get video by database ID
+    @GetMapping("/{id}")
+    public ResponseEntity<Video> getVideoById(@PathVariable Long id) {
+        return videoService.getVideoById(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    // Get video by YouTube video ID
+    @GetMapping("/youtube/{videoId}")
+    public ResponseEntity<Video> getVideoByVideoId(
+            @PathVariable String videoId) {
+
+        return videoService.getVideoByVideoId(videoId)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    // Add a new video
+    @PostMapping
+    public Video createVideo(@RequestBody Video video) {
+        return videoService.saveVideo(video);
+    }
+
+    // Delete video by database ID
+    @DeleteMapping("/{id}")
+    public void deleteVideo(@PathVariable Long id) {
+        videoService.deleteVideo(id);
+    }
 }
