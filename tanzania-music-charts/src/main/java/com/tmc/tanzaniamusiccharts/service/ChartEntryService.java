@@ -24,6 +24,24 @@ public class ChartEntryService {
         return chartEntryRepository.findById(id);
     }
 
+    // Validate chart entry
+    private void validateChartEntry(ChartEntry chartEntry) {
+        if (chartEntry == null) {
+            throw new IllegalArgumentException(
+                "Chart entry cannot be null."
+            );
+        }
+
+        boolean hasVideo = chartEntry.getVideo() != null;
+        boolean hasArtist = chartEntry.getArtist() != null;
+
+        if (hasVideo == hasArtist) {
+            throw new IllegalArgumentException(
+                "A chart entry contain either a video or an artist, not both."
+            );
+        }
+    }
+
     // Save a chart entry
     public ChartEntry saveChartEntry(ChartEntry chartEntry) {
         return chartEntryRepository.save(chartEntry);
