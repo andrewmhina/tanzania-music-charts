@@ -9,5 +9,35 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/channel-statistics")
 public class ChannelStatisticsController {
-    
+    private final ChannelStatisticsService channelStatisticsService;
+
+    public ChannelStatisticsController(ChannelStatisticsService channelStatisticsService) {
+        this.channelStatisticsService = channelStatisticsService;
+    }
+
+    @GetMapping
+    public List<ChannelStatistics> getAllChannelStatistics() {
+        return channelStatisticsService.getAllChannelStatistics();
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ChannelStatistics> getChannelStatisticsById(
+            @PathVariable Long id) {
+
+        return channelStatisticsService.getChannelStatisticsById(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    @PostMapping
+    public ChannelStatistics createChannelStatistics(
+            @RequestBody ChannelStatistics statistics) {
+
+        return channelStatisticsService.saveChannelStatistics(statistics);
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteChannelStatistics(@PathVariable Long id) {
+        channelStatisticsService.deleteChannelStatistics(id);
+    }
 }
