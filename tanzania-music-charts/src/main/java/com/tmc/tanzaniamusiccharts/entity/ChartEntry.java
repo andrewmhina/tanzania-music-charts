@@ -23,7 +23,7 @@ public class ChartEntry {
     private ChartSnapshot chartSnapshot;
 
     @ManyToOne 
-    @JoinColumn(name = "video_id", nullable = false)
+    @JoinColumn(name = "video_id")
     private Video video;
 
     @Column(nullable = false)
