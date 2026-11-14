@@ -13,3 +13,15 @@ classified as Secular.
 D:\GMC\GMT PROJECT\tanzania-music-charts>set YOUTUBE_API_KEY=AIzaSyAUhdDTRs4AEklkLWjjyIeAmE3G8qLGDiA
 
 D:\GMC\GMT PROJECT\tanzania-music-charts>mvnw.cmd spring-boot:run
+
+Next step: Add the initial chart categories
+Before connecting YouTube, let's populate our database with the two initial categories:
+- Secular
+- Gospel
+We'll use Windows Command Prompt.
+1. Add Secular
+Open a second CMD window (leave the first one running the application).
+
+Command Prompt
+C:\Users\Veronica Mhina>curl -X POST http://localhost:8080/api/categories -H "Content-Type: application/json" -d "{\"name\":\"Secular\"}"
+{"id":1,"name":"Secular"}
