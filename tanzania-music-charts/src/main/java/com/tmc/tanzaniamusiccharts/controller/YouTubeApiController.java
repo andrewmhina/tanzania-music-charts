@@ -1,6 +1,6 @@
 package com.tmc.tanzaniamusiccharts.controller;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.tmc.tanzaniamusiccharts.service.YouTubeApiService;
 import org.springframework.web.bind.annotation.*;
 
