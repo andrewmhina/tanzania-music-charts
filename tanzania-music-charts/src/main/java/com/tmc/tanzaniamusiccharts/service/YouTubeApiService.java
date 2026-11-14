@@ -11,10 +11,9 @@ public class YouTubeApiService {
     private final String apiKey;
 
     public YouTubeApiService(
-            RestClient.Builder restClientBuilder,
             @Value("${youtube.api.key}") String apiKey) {
 
-        this.restClient = restClientBuilder
+        this.restClient = RestClient.builder()
                 .baseUrl("https://www.googleapis.com/youtube/v3")
                 .build();
 
