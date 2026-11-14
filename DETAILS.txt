@@ -25,3 +25,9 @@ Open a second CMD window (leave the first one running the application).
 Command Prompt
 C:\Users\Veronica Mhina>curl -X POST http://localhost:8080/api/categories -H "Content-Type: application/json" -d "{\"name\":\"Secular\"}"
 {"id":1,"name":"Secular"}
+
+2. Add Gospel
+Run:
+Command Prompt
+C:\Users\Veronica Mhina>curl -X POST http://localhost:8080/api/categories -H "Content-Type: application/json" -d "{\"name\":\"Gospel\"}"
+{"id":2,"name":"Gospel"}
