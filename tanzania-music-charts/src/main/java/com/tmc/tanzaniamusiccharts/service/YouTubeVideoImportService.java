@@ -108,4 +108,13 @@ public class YouTubeVideoImportService {
 
         return video;
     }
+
+    private Long readCount(JsonNode statistics, String field) {
+        if (statistics == null || statistics.get(field) == null 
+        || statistics.get(field).isNull()) {
+            return null;
+        }
+
+        return statistics.get(field).asLong();
+    }
 }
