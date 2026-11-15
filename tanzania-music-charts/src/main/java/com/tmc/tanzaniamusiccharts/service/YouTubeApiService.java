@@ -62,4 +62,30 @@ public class YouTubeApiService {
             .retrieve()
             .body(JsonNode.class);
     }
+
+    public JsonNode getVideosDetails(List<String> videoIds) {
+        if (videoIds == null || videoIds.isEmpty()) {
+            throw new IllegalArgumentException(
+                "Video IDs cannot be empty."
+            );
+        }
+
+        if (videoIds.size() > 50) {
+            throw new IllegalArgumentException(
+                "A maximum of 50 video IDs is allowed per request."
+            );
+        }
+
+        String ids = String.join(",", videoIds);
+
+        return restClient.get()
+            .uri(uriBuilder -> uriBuilder
+                .path("/videos")
+                .queryParam("part", "snippet,statistics,contentDetails")
+                .queryParam("id", ids)
+                .queryParam("key", apiKey)
+                .build())
+            .retrieve()
+            .body(JsonNode.class);
+    }
 }
