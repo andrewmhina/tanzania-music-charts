@@ -19,4 +19,16 @@ public class YouTubeVideoImportService {
     private final ArtistRepository artistRepository;
     private final VideoRepository videoRepository;
     private final VideoStatisticsRepository videoStatisticsRepository;
+
+    public YouTubeVideoImportService(
+        YouTubeApiService youTubeApiService,
+        ArtistRepository artistRepository,
+        VideoRepository videoRepository,
+        VideoStatisticsRepository videoStatisticsRepository
+    ) {
+        this.youTubeApiService = youTubeApiService;
+        this.artistRepository = artistRepository;
+        this.videoRepository = videoRepository;
+        this.videoStatisticsRepository = videoStatisticsRepository;
+    }
 }
