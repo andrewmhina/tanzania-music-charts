@@ -48,5 +48,44 @@ public class YouTubeVideoImportService {
         JsonNode item = items.get(0);
         JsonNode snippet = item.get("snippet");
         JsonNode statisticsNode = item.get("statistics");
+
+        // Extract YouTube channel ID
+        String channelId = snippet.get("channelId").asString();
+
+        // Find the artist in PostgreSQL
+        Artist artist = artistRepository.findByChannelId(channelId) 
+            .orElseThrow(() -> new IllegalArgumentException(
+                "Artist not found. Register channel first: " + channelId
+            ));
+
+        // Find existing video or create a new one
+        Video video = videoRepository.findByVideoId(videoId)
+            .orElseGet(Video::new);
+
+        video.setVideoId(videoId);
+        video.setTitle(snippet.get("title").asString());
+        video.setArtist(artist);
+
+        // Convert YouTube publication date to UTC LocalDateTime
+        String publishedAt = snippet.get("publishedAt").asString();
+
+        video.setPublishedAt(
+            LocalDateTime.ofInstant(
+                Instant.parse(publishedAt),
+                ZoneOffset.UTC
+            )
+        );
+
+        // Get thumbnail URL
+        JsonNode thumbnails = snippet.get("thumbnails");
+        JsonNode thumbnail = thumbnails.get("high");
+
+        if (thumbnail == null) {
+            thumbnail = thumbnails.get("default");
+        }
+
+        if (thumbnail != null && thumbnail.get("url") != null) {
+            video.setThumbnailUrl(thumbnail.get("url").asString());
+        }
     }
 }
