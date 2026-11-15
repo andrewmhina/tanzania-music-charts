@@ -35,7 +35,7 @@ public class YouTubeVideoImportService {
     @Transactional 
     public Video importVideo(String videoId) {
         // Retrieve video details from YouTube
-        JsonNode response = youTubeApiService.getVideDetails(videoId);
+        JsonNode response = youTubeApiService.getVideoDetails(videoId);
 
         JsonNode items = response.get("items");
 
@@ -87,5 +87,25 @@ public class YouTubeVideoImportService {
         if (thumbnail != null && thumbnail.get("url") != null) {
             video.setThumbnailUrl(thumbnail.get("url").asString());
         }
+
+        // Save video
+        video = videoRepository.save(video);
+
+        // Create a new statistics record
+        VideoStatistics videoStatistics = new VideoStatistics();
+
+        videoStatistics.setVideo(video);
+        videoStatistics.setViewCount(
+            readCount(statisticsNode, "viewCount")
+        );
+        videoStatistics.setLikeCount(
+            readCount(statisticsNode, "likeCount")
+        );
+
+        videoStatistics.setCollectedAt(LocalDateTime.now(ZoneOffset.UTC));
+
+        videoStatisticsRepository.save(videoStatistics);
+
+        return video;
     }
 }
