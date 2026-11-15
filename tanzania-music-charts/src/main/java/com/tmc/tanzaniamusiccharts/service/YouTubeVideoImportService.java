@@ -15,5 +15,8 @@ import java.time.ZoneOffset;
 
 @Service
 public class YouTubeVideoImportService {
-    
+    private final YouTubeApiService youTubeApiService;
+    private final ArtistRepository artistRepository;
+    private final VideoRepository videoRepository;
+    private final VideoStatisticsRepository videoStatisticsRepository;
 }
