@@ -20,4 +20,9 @@ public class YouTubeApiController {
 
         return youTubeApiService.searchMusicVideos(query, maxResults);
     }
+
+    @GetMapping("/videos/{videoId}")
+    public JsonNode getVideoDetails(@PathVariable String videoId) {
+        return youTubeApiService.getVideoDetails(videoId);
+    }
 }
