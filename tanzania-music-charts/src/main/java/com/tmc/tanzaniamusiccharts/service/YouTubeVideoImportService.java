@@ -31,4 +31,22 @@ public class YouTubeVideoImportService {
         this.videoRepository = videoRepository;
         this.videoStatisticsRepository = videoStatisticsRepository;
     }
+
+    @Transactional 
+    public Video importVideo(String videoId) {
+        // Retrieve video details from YouTube
+        JsonNode response = youTubeApiService.getVideDetails(videoId);
+
+        JsonNode items = response.get("items");
+
+        if (items == null || items.isEmpty()) {
+            throw new IllegalArgumentException(
+                "YouTube video was not found: " + videoId
+            );
+        }
+
+        JsonNode item = items.get(0);
+        JsonNode snippet = item.get("snippet");
+        JsonNode statisticsNode = item.get("statistics");
+    }
 }
