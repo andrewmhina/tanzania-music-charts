@@ -45,4 +45,20 @@ public class YouTubeApiService {
                 .retrieve()
                 .body(JsonNode.class);
     }
+
+    public JsonNode getVideoDetails(String videoId) {
+        if (videoId == null || videoId.isBlank()) {
+            throw new IllegalArgumentException("Video ID cannot be empty.");
+        }
+
+        return restClient.get()
+            .uri(uriBuilder -> uriBuilder
+                .path("/videos")
+                .queryParam("part", "snippet,statistics,contentDetails")
+                .queryParam("id", videoId)
+                .queryParam("key", apiKey)
+                .build())
+            .retrieve()
+            .body(JsonNode.class);
+    }
 }
