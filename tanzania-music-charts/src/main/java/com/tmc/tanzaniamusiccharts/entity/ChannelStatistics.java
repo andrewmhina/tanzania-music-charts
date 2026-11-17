@@ -68,6 +68,14 @@ public class ChannelStatistics {
         this.viewCount = viewCount;
     }
 
+    public Long getVideoCount() {
+        return videoCount;
+    }
+
+    public void setVideoCount(Long videoCount) {
+        this.videoCount = videoCount;
+    }
+
     public LocalDateTime getCollectedAt() {
         return collectedAt;
     }
