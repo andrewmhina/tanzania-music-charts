@@ -10,3 +10,7 @@
     --success: #15966b;
     --shadow: 0 3px 12px rgba(25, 45, 75, 0.05);
 }
+
+* {
+    box-sizing: border-box;
+}
