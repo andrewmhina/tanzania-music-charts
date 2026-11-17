@@ -97,3 +97,10 @@ section {
     font-size: 13px;
     font-weight: 600;
 }
+
+#overview span {
+    margin-top: 7px;
+    color: var(--primary);
+    font-size: 25px;
+    font-weight: 700;
+}
