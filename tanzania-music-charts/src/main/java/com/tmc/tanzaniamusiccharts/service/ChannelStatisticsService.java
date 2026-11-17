@@ -1,8 +1,14 @@
 package com.tmc.tanzaniamusiccharts.service;
 
+import com.tmc.tanzaniamusiccharts.entity.Artist;
 import com.tmc.tanzaniamusiccharts.entity.ChannelStatistics;
+import com.tmc.tanzaniamusiccharts.repository.ArtistRepository;
 import com.tmc.tanzaniamusiccharts.repository.ChannelStatisticsRepository;
+import tools.jackson.databind.JsonNode;
 import org.springframework.stereotype.Service;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
