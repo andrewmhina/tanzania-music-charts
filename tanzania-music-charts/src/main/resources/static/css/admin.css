@@ -121,3 +121,12 @@ section table td {
     vertical-align: middle;
     white-space: nowrap;
 }
+
+section table th {
+    background: #f1f5fa;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+}
