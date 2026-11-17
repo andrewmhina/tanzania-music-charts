@@ -134,3 +134,7 @@ section table th {
 section table tbody tr:hover {
     background: #f8faff;
 }
+
+section table tbody tr:last-child td {
+    border-bottom: none;
+}
