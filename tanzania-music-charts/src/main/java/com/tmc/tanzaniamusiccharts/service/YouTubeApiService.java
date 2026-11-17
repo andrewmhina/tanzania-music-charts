@@ -88,4 +88,22 @@ public class YouTubeApiService {
             .retrieve()
             .body(JsonNode.class);
     }
+
+    public JsonNode getChannelDetails(String channelId) {
+        if (channelId == null || channelId.isBlank()) {
+            throw new IllegalArgumentException(
+                "Channel ID cannot be empty."
+            );
+        }
+
+        return restClient.get()
+            .uri(uriBuilder -> uriBuilder
+                .path("/channels")
+                .queryParam("part", "statistics")
+                .queryParam("id", channelId)
+                .queryParam("key", apiKey)
+                .build())
+            .retrieve() 
+            .body(JsonNode.class);
+    }
 }
