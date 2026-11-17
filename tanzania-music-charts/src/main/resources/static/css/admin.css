@@ -155,3 +155,8 @@ section table img {
     min-width: 220px;
     max-width: 350px;
 }
+
+/* Tables can scroll horizontally on smaller screens */
+section {
+    overflow-x: auto;
+}
