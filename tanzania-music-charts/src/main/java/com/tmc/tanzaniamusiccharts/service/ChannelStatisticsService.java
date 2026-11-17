@@ -15,10 +15,16 @@ import java.util.Optional;
 @Service
 public class ChannelStatisticsService {
     private final ChannelStatisticsRepository channelStatisticsRepository;
+    private final ArtistRepository artistRepository;
+    private final YouTubeApiService youTubeApiService;
 
     public ChannelStatisticsService(
-            ChannelStatisticsRepository channelStatisticsRepository) {
+            ChannelStatisticsRepository channelStatisticsRepository,
+            ArtistRepository artistRepository,
+            YouTubeApiService youTubeApiService) {
         this.channelStatisticsRepository = channelStatisticsRepository;
+        this.artistRepository = artistRepository;
+        this.youTubeApiService = youTubeApiService;
     }
 
     // Get all channel statistics
