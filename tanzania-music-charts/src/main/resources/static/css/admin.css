@@ -130,3 +130,7 @@ section table th {
     text-transform: uppercase;
     letter-spacing: 0.35px;
 }
+
+section table tbody tr:hover {
+    background: #f8faff;
+}
