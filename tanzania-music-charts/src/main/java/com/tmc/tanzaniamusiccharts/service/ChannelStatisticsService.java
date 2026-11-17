@@ -47,4 +47,48 @@ public class ChannelStatisticsService {
     public void deleteChannelStatistics(Long id) {
         channelStatisticsRepository.deleteById(id);
     }
+
+    // Collect statistics for all registered artists
+    public List<ChannelStatistics> collectAllChannelStatistics() {
+        List<Artist> artists = artistRepository.findAll();
+        List<ChannelStatistics> collectedStatistics = new ArrayList<>();
+        for (Artist artist : artists) {
+            JsonNode response = youTubeApiService.getChannelDetails(artist.getChannelId());
+            JsonNode items = response.get("items");
+            if (items == null || items.isEmpty()) {
+                continue;
+            }
+            JsonNode statistics = items.get(0).get("statistics");
+            if (statistics == null) {
+                continue;
+            }
+            ChannelStatistics channelStatistics = new ChannelStatistics();
+            channelStatistics.setArtist(artist);
+            channelStatistics.setSubscriberCount(
+                readCount(statistics, "subscriberCount")
+            );
+            channelStatistics.setViewCount(
+                readCount(statistics, "viewCount")
+            );  
+            channelStatistics.setVideoCount(
+                readCount(statistics, "videoCount")
+            );
+            channelStatistics.setCollectedAt(
+                LocalDateTime.now(ZoneOffset.UTC)
+            );
+            collectedStatistics.add(
+                channelStatisticsRepository.save(channelStatistics)
+            );
+        }
+        return collectedStatistics;
+    }
+
+    // Read a numeric value from YouTube statistics
+    private Long readCount(JsonNode statistics, String field) {
+        JsonNode value = statistics.get(field);
+        if (value == null || value.isNull()) {
+            return null;
+        }
+        return Long.parseLong(value.asString());
+    }
 }
