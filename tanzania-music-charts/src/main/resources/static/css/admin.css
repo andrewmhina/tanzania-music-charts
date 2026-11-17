@@ -147,3 +147,11 @@ section table img {
     border-radius: 6px;
     background: #edf1f6;
 }
+
+/* Long video titles */
+#videos table td:nth-child(3),
+#video-statistics table td:nth-child(3) {
+    white-space: normal;
+    min-width: 220px;
+    max-width: 350px;
+}
