@@ -72,3 +72,14 @@ nav a:hover {
 hr {
     display: none;
 }
+
+/* Dashboard section*/
+section {
+    margin-top: 25px;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 20px;
+}
