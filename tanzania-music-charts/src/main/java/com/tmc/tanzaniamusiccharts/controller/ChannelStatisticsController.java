@@ -36,6 +36,11 @@ public class ChannelStatisticsController {
         return channelStatisticsService.saveChannelStatistics(statistics);
     }
 
+    @PostMapping("/collect")
+    public List<ChannelStatistics> collectChannelStatistics() {
+        return channelStatisticsService.collectAllChannelStatistics();
+    }
+
     @DeleteMapping("/{id}")
     public void deleteChannelStatistics(@PathVariable Long id) {
         channelStatisticsService.deleteChannelStatistics(id);
