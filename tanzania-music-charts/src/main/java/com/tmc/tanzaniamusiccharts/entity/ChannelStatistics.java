@@ -24,6 +24,9 @@ public class ChannelStatistics {
     @Column(name = "view_count")
     private Long viewCount;
 
+    @Column(name = "video_count")
+    private Long videoCount;
+
     @Column(name = "collected_at", nullable = false)
     private LocalDateTime collectedAt;
 
