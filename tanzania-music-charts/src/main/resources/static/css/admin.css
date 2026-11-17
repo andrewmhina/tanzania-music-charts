@@ -112,3 +112,12 @@ section table {
     border-spacing: 0;
     background: var(--surface);
 }
+
+section table th,
+section table td {
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: middle;
+    white-space: nowrap;
+}
