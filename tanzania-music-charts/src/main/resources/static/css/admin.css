@@ -104,3 +104,11 @@ section {
     font-size: 25px;
     font-weight: 700;
 }
+
+/* Tables */
+section table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    background: var(--surface);
+}
