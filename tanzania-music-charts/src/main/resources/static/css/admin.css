@@ -54,3 +54,12 @@ nav {
     background: var(--primary);
     border-radius: 10px;
 }
+
+nav a {
+    padding: 9px 13px;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
