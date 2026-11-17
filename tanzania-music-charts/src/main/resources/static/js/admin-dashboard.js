@@ -14,4 +14,15 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         return Number(value).toLocaleString();
     }
+
+    // Format dates
+    function formatDate(value) {
+        if (!value) {
+            return "N/A";
+        }
+        const date = new Date(value);
+        return isNaN(date.getTime())
+            ? value
+            : date.toLocaleString();
+    }
 })
