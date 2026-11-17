@@ -1,0 +1,12 @@
+:root {
+    --primary: #173b70;
+    --primary-light: #eaf1fb;
+    --accent: #2878d0;
+    --background: #f5f7fb;
+    --surface: #ffffff;
+    --text: #243247;
+    --muted: #758196;
+    --border: #e5eaf1;
+    --success: #15966b;
+    --shadow: 0 3px 12px rgba(25, 45, 75, 0.05);
+}
