@@ -28,3 +28,11 @@ body {
     font-size: 14px;
     line-height: 1.6;
 }
+
+/* Page heading */
+h1 {
+    margin: 0 0 22px;
+    color: var(--primary);
+    font-size: 27px;
+    font-weight: 700;
+}
