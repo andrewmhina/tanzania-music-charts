@@ -83,3 +83,17 @@ section {
     box-shadow: var(--shadow);
     scroll-margin-top: 20px;
 }
+
+/* Overview summary */
+#overview p {
+    display: inline-flex;
+    flex-direction: column;
+    min-width: 190px;
+    margin: 5px 12px 5px 0;
+    padding: 17px;
+    background: var(--primary-light);
+    border-radius: 9px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
