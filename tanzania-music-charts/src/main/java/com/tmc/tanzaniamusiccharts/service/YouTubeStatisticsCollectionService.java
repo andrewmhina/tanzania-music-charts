@@ -44,6 +44,13 @@ public class YouTubeStatisticsCollectionService {
         initialDelay = 0
     )
     public void collectStatistics() {
+        // Collect channel statistics
+        try {
+            channelStatisticsService.collectAllChannelStatistics();
+            logger.info("Channel statistics collection completed.");
+        } catch (Exception e) {
+            logger.error("Channel statistics collection failed.", e);
+        }
 
         List<Video> videos = videoRepository.findAll();
 
