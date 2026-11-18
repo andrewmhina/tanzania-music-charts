@@ -99,7 +99,7 @@ public class YouTubeApiService {
         return restClient.get()
             .uri(uriBuilder -> uriBuilder
                 .path("/channels")
-                .queryParam("part", "statistics")
+                .queryParam("part", "snippet,statistics")
                 .queryParam("id", channelId)
                 .queryParam("key", apiKey)
                 .build())
