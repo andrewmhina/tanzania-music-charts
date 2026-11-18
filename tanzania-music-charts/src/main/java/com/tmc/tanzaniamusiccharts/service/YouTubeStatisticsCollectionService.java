@@ -41,7 +41,7 @@ public class YouTubeStatisticsCollectionService {
     // Automatically collect statistics every 30 minutes
     @Scheduled(
         fixedRate = 30 * 60 * 1000,
-        initialDelay = 0
+        initialDelay = 30 * 60 * 1000
     )
     public void collectStatistics() {
         // Collect channel statistics
