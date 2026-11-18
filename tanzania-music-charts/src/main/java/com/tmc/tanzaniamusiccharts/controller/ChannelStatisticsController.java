@@ -20,7 +20,7 @@ public class ChannelStatisticsController {
         return channelStatisticsService.getAllChannelStatistics();
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/{id:\\d+}")
     public ResponseEntity<ChannelStatistics> getChannelStatisticsById(
             @PathVariable Long id) {
 
@@ -41,7 +41,7 @@ public class ChannelStatisticsController {
         return channelStatisticsService.collectAllChannelStatistics();
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/{id:\\d+}")
     public void deleteChannelStatistics(@PathVariable Long id) {
         channelStatisticsService.deleteChannelStatistics(id);
     }
