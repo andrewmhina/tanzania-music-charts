@@ -19,6 +19,9 @@ import java.util.Map;
 
 @Service
 public class YouTubeStatisticsCollectionService {
+    private static final Logger logger = 
+        LoggerFactory.getLogger(YouTubeStatisticsCollectionService.class);
+    private final ChannelStatisticsService channelStatisticsService;
     private final YouTubeApiService youTubeApiService;
     private final VideoRepository videoRepository;
     private final VideoStatisticsRepository videoStatisticsRepository;
