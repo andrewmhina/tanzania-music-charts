@@ -29,11 +29,13 @@ public class YouTubeStatisticsCollectionService {
     public YouTubeStatisticsCollectionService(
             YouTubeApiService youTubeApiService,
             VideoRepository videoRepository,
-            VideoStatisticsRepository videoStatisticsRepository) {
+            VideoStatisticsRepository videoStatisticsRepository,
+            ChannelStatisticsService channelStatisticsService) {
 
         this.youTubeApiService = youTubeApiService;
         this.videoRepository = videoRepository;
         this.videoStatisticsRepository = videoStatisticsRepository;
+        this.channelStatisticsService = channelStatisticsService;
     }
 
     // Automatically collect statistics every 30 minutes
