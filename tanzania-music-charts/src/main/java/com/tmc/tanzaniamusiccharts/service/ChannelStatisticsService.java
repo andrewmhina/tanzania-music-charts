@@ -58,7 +58,43 @@ public class ChannelStatisticsService {
             if (items == null || items.isEmpty()) {
                 continue;
             }
-            JsonNode statistics = items.get(0).get("statistics");
+
+            JsonNode channel = items.get(0);
+
+            // Update artist information from YouTube
+            JsonNode snippet = channel.get("snippet");
+
+            if (snippet != null) {
+                JsonNode title = snippet.get("title");
+
+                if (title != null && !title.isNull()) {
+                    artist.setChannelName(title.asString());
+                }
+
+                JsonNode thumbnails = snippet.get("thumbnails");
+                if (thumbnails != null) {
+                    JsonNode thumbnail = thumbnails.get("high");
+                    if (thumbnail == null || thumbnail.get("url") == null) {
+                        thumbnail = thumbnails.get("medium");
+                    }
+                    if (thumbnail == null || thumbnail.get("url") == null) {
+                        thumbnail = thumbnails.get("default");
+                    }
+                    if (thumbnail != null
+                        && thumbnail.get("url") != null
+                        && !thumbnail.get("url").isNull()) {
+                            artist.setThumbnailUrl(
+                                thumbnail.get("url").asString()
+                            );
+                        }
+                }
+                // Save updated artist name and thumbnail
+                artistRepository.save(artist);
+            }
+
+            // Collect channel statistics
+
+            JsonNode statistics = channel.get("statistics");
             if (statistics == null) {
                 continue;
             }
