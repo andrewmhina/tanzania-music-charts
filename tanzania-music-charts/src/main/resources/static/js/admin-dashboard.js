@@ -252,7 +252,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const tableId = "videoStatisticsTable";
 
         try {
-            const statistics = await fetchData(API.videoStatistics);
+            const statistics = await fetchData(`${API.videoStatistics}/latest`);
 
             document.getElementById(
                 "videoStatisticsCount"
