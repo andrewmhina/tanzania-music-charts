@@ -17,11 +17,13 @@ public class ChannelStatisticsController {
         this.channelStatisticsService = channelStatisticsService;
     }
 
+    // Get all historical channel statistics.
     @GetMapping
     public List<ChannelStatistics> getAllChannelStatistics() {
         return channelStatisticsService.getAllChannelStatistics();
     }
 
+    // Get a channel statistics record by ID.
     @GetMapping("/{id:\\d+}")
     public ResponseEntity<ChannelStatistics> getChannelStatisticsById(
             @PathVariable Long id) {
@@ -31,6 +33,33 @@ public class ChannelStatisticsController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    // Get the latest statistics snapshot for every artist channel.
+    @GetMapping("/latest")
+    public List<ChannelStatistics> getLatestChannelStatistics() {
+        return channelStatisticsService.getLatestChannelStatistics();
+    }
+
+    // Get paginated historical statistics for one artist.
+    @GetMapping("/history/{artistId}")
+    public List<ChannelStatistics> getChannelStatisticsHistory(
+            @PathVariable Long artistId,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size) {
+
+        return channelStatisticsService.getChannelStatisticsHistory(
+                artistId, page, size);
+    }
+
+    // Count all historical records for one artist.
+    @GetMapping("/history/{artistId}/count")
+    public long countChannelStatisticsHistory(
+            @PathVariable Long artistId) {
+
+        return channelStatisticsService
+                .countChannelStatisticsHistory(artistId);
+    }
+
+    // Create a channel statistics record.
     @PostMapping
     public ChannelStatistics createChannelStatistics(
             @RequestBody ChannelStatistics statistics) {
@@ -38,6 +67,7 @@ public class ChannelStatisticsController {
         return channelStatisticsService.saveChannelStatistics(statistics);
     }
 
+    // Collect current statistics from YouTube.
     @PostMapping("/collect")
     public ResponseEntity<String> collectChannelStatistics() {
 
@@ -47,6 +77,7 @@ public class ChannelStatisticsController {
                 "Channel statistics collection completed.");
     }
 
+    // Delete a channel statistics record.
     @DeleteMapping("/{id:\\d+}")
     public void deleteChannelStatistics(@PathVariable Long id) {
         channelStatisticsService.deleteChannelStatistics(id);
