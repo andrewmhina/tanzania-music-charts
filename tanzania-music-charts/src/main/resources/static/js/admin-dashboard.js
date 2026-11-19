@@ -4,7 +4,10 @@ document.addEventListener("DOMContentLoaded", () => {
         artists: "/api/artists",
         videos: "/api/videos",
         videoStatistics: "/api/video-statistics",
-        channelStatistics: "/api/channel-statistics"
+        channelStatistics: "/api/channel-statistics",
+        categories: "/api/categories",
+        videoCategories: "/api/video-categories",
+        collectionLogs: "/api/collection-logs"
     };
 
     // Format numbers
@@ -20,7 +23,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!value) {
             return "N/A";
         }
+
         const date = new Date(value);
+
         return isNaN(date.getTime())
             ? value
             : date.toLocaleString();
@@ -63,6 +68,10 @@ document.addEventListener("DOMContentLoaded", () => {
     function showTableMessage(tableId, message, columnCount) {
         const tbody = document.getElementById(tableId);
 
+        if (!tbody) {
+            return;
+        }
+
         const row = document.createElement("tr");
         const cell = document.createElement("td");
 
@@ -90,6 +99,35 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         return data;
+    }
+
+    // Sidebar navigation
+    function setupSidebarNavigation() {
+        const navItems = document.querySelectorAll(".nav-item");
+        const sections = document.querySelectorAll(".dashboard-section");
+
+        navItems.forEach(item => {
+            item.addEventListener("click", () => {
+                const sectionId = item.dataset.section;
+
+                navItems.forEach(navItem => {
+                    navItem.classList.remove("active");
+                });
+
+                sections.forEach(section => {
+                    section.classList.remove("active");
+                });
+
+                item.classList.add("active");
+
+                const selectedSection =
+                    document.getElementById(sectionId);
+
+                if (selectedSection) {
+                    selectedSection.classList.add("active");
+                }
+            });
+        });
     }
 
     // Load artists
@@ -173,11 +211,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 );
 
                 row.appendChild(createCell(video.title));
+
                 row.appendChild(
                     createCell(video.artist?.channelName)
                 );
+
                 row.appendChild(createCell(video.videoId));
-                row.appendChild(createCell(formatDate(video.publishedAt)));
+
+                row.appendChild(
+                    createCell(formatDate(video.publishedAt))
+                );
 
                 fragment.appendChild(row);
             });
@@ -232,9 +275,18 @@ document.addEventListener("DOMContentLoaded", () => {
                 );
 
                 row.appendChild(createCell(video.title));
-                row.appendChild(createCell(formatNumber(stat.viewCount)));
-                row.appendChild(createCell(formatNumber(stat.likeCount)));
-                row.appendChild(createCell(formatDate(stat.collectedAt)));
+
+                row.appendChild(
+                    createCell(formatNumber(stat.viewCount))
+                );
+
+                row.appendChild(
+                    createCell(formatNumber(stat.likeCount))
+                );
+
+                row.appendChild(
+                    createCell(formatDate(stat.collectedAt))
+                );
 
                 fragment.appendChild(row);
             });
@@ -339,10 +391,203 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // Load all dashboard data
+    // Load categories
+    async function loadCategories() {
+        const tableId = "categoriesTable";
+
+        try {
+            const categories = await fetchData(API.categories);
+
+            const tbody = document.getElementById(tableId);
+            const fragment = document.createDocumentFragment();
+
+            categories.forEach(category => {
+                const row = document.createElement("tr");
+
+                row.appendChild(createCell(category.id));
+                row.appendChild(createCell(category.name));
+
+                fragment.appendChild(row);
+            });
+
+            tbody.replaceChildren(fragment);
+
+            if (categories.length === 0) {
+                showTableMessage(
+                    tableId,
+                    "No categories found.",
+                    2
+                );
+            }
+
+        } catch (error) {
+            console.error("Categories loading error:", error);
+
+            showTableMessage(
+                tableId,
+                "Unable to load categories.",
+                2
+            );
+        }
+    }
+
+    // Load video-category assignments
+    async function loadVideoCategories() {
+        const tableId = "videoCategoriesTable";
+
+        try {
+            const assignments = await fetchData(API.videoCategories);
+
+            const tbody = document.getElementById(tableId);
+            const fragment = document.createDocumentFragment();
+
+            assignments.forEach(assignment => {
+                const row = document.createElement("tr");
+
+                row.appendChild(
+                    createCell(assignment.video?.title)
+                );
+
+                row.appendChild(
+                    createCell(assignment.category?.name)
+                );
+
+                fragment.appendChild(row);
+            });
+
+            tbody.replaceChildren(fragment);
+
+            if (assignments.length === 0) {
+                showTableMessage(
+                    tableId,
+                    "No video-category assignments found.",
+                    2
+                );
+            }
+
+        } catch (error) {
+            console.error("Video categories loading error:", error);
+
+            showTableMessage(
+                tableId,
+                "Unable to load video-category assignments.",
+                2
+            );
+        }
+    }
+
+    // Load collection logs
+    async function loadCollectionLogs() {
+        const tableId = "collectionLogsTable";
+
+        try {
+            const logs = await fetchData(API.collectionLogs);
+
+            const tbody = document.getElementById(tableId);
+            const fragment = document.createDocumentFragment();
+
+            logs.forEach(log => {
+                const row = document.createElement("tr");
+
+                row.appendChild(createCell(log.id));
+
+                row.appendChild(
+                    createCell(formatDate(log.startedAt))
+                );
+
+                row.appendChild(
+                    createCell(formatDate(log.completedAt))
+                );
+
+                row.appendChild(createCell(log.status));
+                row.appendChild(createCell(log.errorMessage));
+
+                fragment.appendChild(row);
+            });
+
+            tbody.replaceChildren(fragment);
+
+            if (logs.length === 0) {
+                showTableMessage(
+                    tableId,
+                    "No collection logs found.",
+                    5
+                );
+            }
+
+        } catch (error) {
+            console.error("Collection logs loading error:", error);
+
+            showTableMessage(
+                tableId,
+                "Unable to load collection logs.",
+                5
+            );
+        }
+    }
+
+    // Manually collect channel statistics
+    function setupChannelStatisticsCollection() {
+        const button = document.getElementById(
+            "collectChannelStatisticsBtn"
+        );
+
+        if (!button) {
+            return;
+        }
+
+        button.addEventListener("click", async () => {
+            const originalText = button.textContent;
+
+            button.disabled = true;
+            button.textContent = "Collecting...";
+
+            try {
+                const response = await fetch(
+                    `${API.channelStatistics}/collect`,
+                    {
+                        method: "POST"
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error(
+                        `Collection request failed (${response.status})`
+                    );
+                }
+
+                await loadChannelStatistics();
+
+                alert("Channel statistics collection completed.");
+
+            } catch (error) {
+                console.error(
+                    "Channel statistics collection error:",
+                    error
+                );
+
+                alert(
+                    "Unable to collect channel statistics. Check the server logs."
+                );
+
+            } finally {
+                button.disabled = false;
+                button.textContent = originalText;
+            }
+        });
+    }
+
+    // Initialize dashboard
+    setupSidebarNavigation();
+
     loadArtists();
     loadVideos();
     loadVideoStatistics();
     loadChannelStatistics();
+    loadCategories();
+    loadVideoCategories();
+    loadCollectionLogs();
+    
+    setupChannelStatisticsCollection();
 
 });
