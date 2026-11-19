@@ -323,7 +323,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const tableId = "channelStatisticsTable";
 
         try {
-            const statistics = await fetchData(API.channelStatistics);
+            const statistics = await fetchData(`${API.channelStatistics}/latest`);
 
             document.getElementById(
                 "channelStatisticsCount"
