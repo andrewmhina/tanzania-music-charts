@@ -142,27 +142,38 @@
 
                 <!-- VIDEO STATISTICS -->
                 <section id="video-statistics" class="dashboard-section">                
-                    <h2>Video Statistics</h2>                
-                    <div class="table-container">                
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>ID</th>
-                                    <th>Video Thumbnail</th>
-                                    <th>Video Title</th>
-                                    <th>Views</th>
-                                    <th>Likes</th>
-                                    <th>Collected At</th>
-                                </tr>
-                            </thead>
-                
-                            <tbody id="videoStatisticsTable">
-                                <tr>
-                                    <td colspan="6">Loading video statistics...</td>
-                                </tr>
-                            </tbody>
-                        </table>                
-                    </div>                
+                    <h2>Video Statistics</h2>
+
+                    <!-- LATEST VIDEO STATISTICS --> 
+                    <div id="videoStatisticsLatestView">
+                        <div class="section-toolbar">
+                            <p>
+                                Latest statistics for each registered music video.
+                                Select a video to view its statistics history.
+                            </p>
+                        </div>
+
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Video Thumbnail</th>
+                                        <th>Video Title</th>
+                                        <th>Artist</th>
+                                        <th>Total Views</th>
+                                        <th>Total Likes</th>
+                                        <th>Last Updated</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="videoStatisticsTable">
+                                    <tr>
+                                        <td colspan="7">Loading latest video statistics...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>               
                 </section>
 
                 <!-- CHANNEL STATISTICS -->
