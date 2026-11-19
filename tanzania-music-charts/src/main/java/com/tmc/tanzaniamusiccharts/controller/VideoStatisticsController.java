@@ -9,20 +9,22 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/video-statistics")
 public class VideoStatisticsController {
+
     private final VideoStatisticsService videoStatisticsService;
 
-    public VideoStatisticsController(VideoStatisticsService videoStatisticsService) {
+    public VideoStatisticsController(
+            VideoStatisticsService videoStatisticsService) {
         this.videoStatisticsService = videoStatisticsService;
     }
 
-    // Get all video statistics
+    // Get all historical video statistics.
     @GetMapping
     public List<VideoStatistics> getAllVideoStatistics() {
         return videoStatisticsService.getAllVideoStatistics();
     }
 
-    // Get statistics by database ID
-    @GetMapping("/{id}")
+    // Get one statistics record by ID.
+    @GetMapping("/{id:\\d+}")
     public ResponseEntity<VideoStatistics> getVideoStatisticsById(
             @PathVariable Long id) {
 
@@ -31,7 +33,33 @@ public class VideoStatisticsController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    // Add video statistics
+    // Get the latest statistics snapshot for every video.
+    @GetMapping("/latest")
+    public List<VideoStatistics> getLatestVideoStatistics() {
+        return videoStatisticsService.getLatestVideoStatistics();
+    }
+
+    // Get paginated historical statistics for one video.
+    @GetMapping("/history/{videoId}")
+    public List<VideoStatistics> getVideoStatisticsHistory(
+            @PathVariable Long videoId,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size) {
+
+        return videoStatisticsService.getVideoStatisticsHistory(
+                videoId, page, size);
+    }
+
+    // Count all historical records for one video.
+    @GetMapping("/history/{videoId}/count")
+    public long countVideoStatisticsHistory(
+            @PathVariable Long videoId) {
+
+        return videoStatisticsService
+                .countVideoStatisticsHistory(videoId);
+    }
+
+    // Create a video statistics record.
     @PostMapping
     public VideoStatistics createVideoStatistics(
             @RequestBody VideoStatistics statistics) {
@@ -39,8 +67,8 @@ public class VideoStatisticsController {
         return videoStatisticsService.saveVideoStatistics(statistics);
     }
 
-    // Delete video statistics
-    @DeleteMapping("/{id}")
+    // Delete a video statistics record.
+    @DeleteMapping("/{id:\\d+}")
     public void deleteVideoStatistics(@PathVariable Long id) {
         videoStatisticsService.deleteVideoStatistics(id);
     }
