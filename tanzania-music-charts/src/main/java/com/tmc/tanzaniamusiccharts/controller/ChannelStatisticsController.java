@@ -9,9 +9,11 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/channel-statistics")
 public class ChannelStatisticsController {
+
     private final ChannelStatisticsService channelStatisticsService;
 
-    public ChannelStatisticsController(ChannelStatisticsService channelStatisticsService) {
+    public ChannelStatisticsController(
+            ChannelStatisticsService channelStatisticsService) {
         this.channelStatisticsService = channelStatisticsService;
     }
 
@@ -37,8 +39,12 @@ public class ChannelStatisticsController {
     }
 
     @PostMapping("/collect")
-    public List<ChannelStatistics> collectChannelStatistics() {
-        return channelStatisticsService.collectAllChannelStatistics();
+    public ResponseEntity<String> collectChannelStatistics() {
+
+        channelStatisticsService.collectAllChannelStatistics();
+
+        return ResponseEntity.ok(
+                "Channel statistics collection completed.");
     }
 
     @DeleteMapping("/{id:\\d+}")
