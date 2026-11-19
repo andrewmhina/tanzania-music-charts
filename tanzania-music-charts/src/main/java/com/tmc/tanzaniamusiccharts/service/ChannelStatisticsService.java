@@ -150,17 +150,15 @@ public class ChannelStatisticsService {
         }
     }
 
-    private Long readCount(Object value) {
-        if (value == null) {
+    private Long readCount(JsonNode value) {
+
+        if (value == null || value.isMissingNode()
+                || value.isNull() || value.asText().isBlank()) {
             return null;
         }
 
-        if (value instanceof Number number) {
-            return number.longValue();
-        }
-
         try {
-            return Long.parseLong(value.toString());
+            return Long.parseLong(value.asText());
         } catch (NumberFormatException exception) {
             return null;
         }
