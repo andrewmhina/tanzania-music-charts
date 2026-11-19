@@ -67,4 +67,62 @@ public class VideoStatisticsService {
     public long countVideoStatisticsHistory(Long videoId) {
         return videoStatisticsRepository.countByVideo_Id(videoId);
     }
+
+    @Transactional(readOnly = true)
+    public List<VideoStatisticsSummary> getLatestVideoStatisticsWithDailyMetrics() {
+
+        List<VideoStatistics> latestRecords = videoStatisticsRepository.findLatestStatisticsForEachVideo();
+
+        List<VideoStatisticsSummary> summaries = new ArrayList<>();
+
+        for (VideoStatistics latest : latestRecords) {
+
+            Video video = latest.getVideo();
+
+            LocalDateTime comparisonTime = latest.getCollectedAt().minusHours(24);
+
+            Optional<VideoStatistics> previous = videoStatisticsRepository
+                    .findTopByVideo_IdAndCollectedAtLessThanEqualOrderByCollectedAtDescIdDesc(
+                            video.getId(),
+                            comparisonTime);
+
+            Long viewsToday = null;
+            Long likesToday = null;
+
+            if (previous.isPresent()) {
+
+                VideoStatistics older = previous.get();
+
+                if (latest.getViewCount() != null
+                        && older.getViewCount() != null) {
+                    viewsToday = latest.getViewCount()
+                            - older.getViewCount();
+                }
+
+                if (latest.getLikeCount() != null
+                        && older.getLikeCount() != null) {
+                    likesToday = latest.getLikeCount()
+                            - older.getLikeCount();
+                }
+            }
+
+            String artistName = video.getArtist() != null
+                    ? video.getArtist().getChannelName()
+                    : "Unknown";
+
+            summaries.add(new VideoStatisticsSummary(
+                    latest.getId(),
+                    video.getVideoId(),
+                    video.getTitle(),
+                    video.getThumbnailUrl(),
+                    artistName,
+                    latest.getViewCount(),
+                    latest.getLikeCount(),
+                    viewsToday,
+                    likesToday,
+                    latest.getCollectedAt()));
+        }
+
+        return summaries;
+    }
 }
