@@ -249,34 +249,47 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Load video statistics
     async function loadVideoStatistics() {
-        const tableId = "videoStatisticsTable";
+        const tableBody = document.getElementById("videoStatisticsTable");
+
+        if (!tableBody) return;
 
         try {
-            const statistics = await fetchData(`${API.videoStatistics}/latest`);
+            const statistics = await fetchData(
+                `${API.videoStatistics}/latest`
+            );
 
-            document.getElementById(
-                "videoStatisticsCount"
-            ).textContent = formatNumber(statistics.length);
+            tableBody.innerHTML = "";
 
-            const tbody = document.getElementById(tableId);
-            const fragment = document.createDocumentFragment();
+            if (!statistics || statistics.length === 0) {
+                showTableMessage(
+                    tableBody,
+                    "No video statistics available.",
+                    7
+                );
+                return;
+            }
 
             statistics.forEach(stat => {
-                const video = stat.video || {};
                 const row = document.createElement("tr");
 
                 row.appendChild(createCell(stat.id));
 
                 row.appendChild(
                     createImageCell(
-                        video.thumbnailUrl,
-                        video.title,
-                        100,
-                        56
+                        stat.video?.thumbnailUrl,
+                        stat.video?.title || "Video thumbnail"
                     )
                 );
 
-                row.appendChild(createCell(video.title));
+                row.appendChild(
+                    createCell(stat.video?.title || "Unknown")
+                );
+
+                row.appendChild(
+                    createCell(
+                        stat.video?.artist?.channelName || "Unknown"
+                    )
+                );
 
                 row.appendChild(
                     createCell(formatNumber(stat.viewCount))
@@ -290,30 +303,16 @@ document.addEventListener("DOMContentLoaded", () => {
                     createCell(formatDate(stat.collectedAt))
                 );
 
-                fragment.appendChild(row);
+                tableBody.appendChild(row);
             });
 
-            tbody.replaceChildren(fragment);
-
-            if (statistics.length === 0) {
-                showTableMessage(
-                    tableId,
-                    "No video statistics found.",
-                    6
-                );
-            }
-
         } catch (error) {
-            console.error("Video statistics loading error:", error);
-
-            document.getElementById(
-                "videoStatisticsCount"
-            ).textContent = "Unavailable";
+            console.error("Error loading video statistics:", error);
 
             showTableMessage(
-                tableId,
-                "Unable to load video statistics.",
-                6
+                tableBody,
+                "Failed to load video statistics.",
+                7
             );
         }
     }
