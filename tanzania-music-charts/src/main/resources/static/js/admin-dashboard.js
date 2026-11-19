@@ -1,4 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
+
     // API endpoints
     const API = {
         artists: "/api/artists",
@@ -15,6 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (value === null || value === undefined) {
             return "N/A";
         }
+
         return Number(value).toLocaleString();
     }
 
@@ -587,7 +589,7 @@ document.addEventListener("DOMContentLoaded", () => {
     loadCategories();
     loadVideoCategories();
     loadCollectionLogs();
-    
+
     setupChannelStatisticsCollection();
 
 });
