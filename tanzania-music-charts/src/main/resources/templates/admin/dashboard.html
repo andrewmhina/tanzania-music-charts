@@ -6,5 +6,45 @@
         <title>TMC Admin Dashboard</title>
         <link rel="stylesheet" th:href="@{/css/admin.css}">
     </head>
-    
+    <body>
+        <div class="admin-layout">
+            <!-- SIDEBAR -->
+            <aside class="sidebar">
+                <div class="sidebar-brand">
+                    <h2>TMC</h2>
+                    <p>Administration</p>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <button class="nav-item active" data-section="overview">
+                        Overview
+                    </button>
+
+                    <button class="nav-item" data-section="artists">
+                        Artists
+                    </button>
+
+                    <button class="nav-item" data-section="videos">
+                        Videos
+                    </button>
+
+                    <button class="nav-item" data-section="video-statistics">
+                        Video Statistics
+                    </button>
+
+                    <button class="nav-item" data-section="channel-statistics">
+                        Channel Statistics
+                    </button>
+
+                    <button class="nav-item" data-section="categories">
+                        Categories
+                    </button>
+
+                    <button class="nav-item" data-section="collection-logs">
+                        Collection Logs
+                    </button>
+                </nav>
+            </aside>
+        </div>
+    </body>
 </html>
