@@ -1,5 +1,6 @@
 package com.tmc.tanzaniamusiccharts.controller;
 
+import com.tmc.tanzaniamusiccharts.dto.VideoStatisticsSummary;
 import com.tmc.tanzaniamusiccharts.entity.VideoStatistics;
 import com.tmc.tanzaniamusiccharts.service.VideoStatisticsService;
 import org.springframework.http.ResponseEntity;
@@ -35,9 +36,11 @@ public class VideoStatisticsController {
 
     // Get the latest statistics snapshot for every video.
     @GetMapping("/latest")
-    public List<VideoStatistics> getLatestVideoStatistics() {
-        return videoStatisticsService.getLatestVideoStatistics();
+    public List<VideoStatisticsSummary> getLatestVideoStatistics() {
+        return videoStatisticsService
+                .getLatestVideoStatisticsWithDailyMetrics();
     }
+
 
     // Get paginated historical statistics for one video.
     @GetMapping("/history/{videoId}")
