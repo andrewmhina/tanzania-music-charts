@@ -81,30 +81,65 @@ public class ChannelStatisticsService {
 
         for (Artist artist : artists) {
             try {
-                var channelData = youTubeApiService
-                        .getChannelStatistics(artist.getChannelId());
+                JsonNode response = youTubeApiService
+                        .getChannelDetails(artist.getChannelId());
 
-                if (channelData == null) {
+                JsonNode items = response.path("items");
+
+                if (!items.isArray() || items.isEmpty()) {
                     continue;
                 }
 
-                artist.setChannelName(channelData.getChannelName());
-                artist.setThumbnailUrl(channelData.getThumbnailUrl());
+                JsonNode channel = items.get(0);
+
+                JsonNode snippet = channel.path("snippet");
+                JsonNode statistics = channel.path("statistics");
+
+                // Update artist information.
+                String channelName = snippet.path("title").asText(null);
+
+                String thumbnailUrl = snippet
+                        .path("thumbnails")
+                        .path("high")
+                        .path("url")
+                        .asText(null);
+
+                if (thumbnailUrl == null) {
+                    thumbnailUrl = snippet
+                            .path("thumbnails")
+                            .path("default")
+                            .path("url")
+                            .asText(null);
+                }
+
+                if (channelName != null) {
+                    artist.setChannelName(channelName);
+                }
+
+                if (thumbnailUrl != null) {
+                    artist.setThumbnailUrl(thumbnailUrl);
+                }
+
                 artistRepository.save(artist);
 
-                ChannelStatistics statistics = new ChannelStatistics();
+                // Save channel statistics.
+                ChannelStatistics channelStatistics = new ChannelStatistics();
 
-                statistics.setArtist(artist);
-                statistics.setSubscriberCount(
-                        readCount(channelData.getSubscriberCount()));
-                statistics.setViewCount(
-                        readCount(channelData.getViewCount()));
-                statistics.setVideoCount(
-                        readCount(channelData.getVideoCount()));
-                statistics.setCollectedAt(
+                channelStatistics.setArtist(artist);
+
+                channelStatistics.setSubscriberCount(
+                        readCount(statistics.path("subscriberCount")));
+
+                channelStatistics.setViewCount(
+                        readCount(statistics.path("viewCount")));
+
+                channelStatistics.setVideoCount(
+                        readCount(statistics.path("videoCount")));
+
+                channelStatistics.setCollectedAt(
                         LocalDateTime.now(ZoneOffset.UTC));
 
-                channelStatisticsRepository.save(statistics);
+                channelStatisticsRepository.save(channelStatistics);
 
             } catch (Exception exception) {
                 System.err.println(
