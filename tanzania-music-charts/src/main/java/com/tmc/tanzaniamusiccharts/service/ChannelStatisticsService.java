@@ -7,6 +7,7 @@ import com.tmc.tanzaniamusiccharts.repository.ChannelStatisticsRepository;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import tools.jackson.databind.JsonNode;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.List;
