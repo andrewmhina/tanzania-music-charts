@@ -261,11 +261,7 @@ document.addEventListener("DOMContentLoaded", () => {
             tableBody.innerHTML = "";
 
             if (!statistics || statistics.length === 0) {
-                showTableMessage(
-                    tableBody,
-                    "No video statistics available.",
-                    7
-                );
+                showTableMessage(tableBody, "No video statistics available.", 9);
                 return;
             }
 
@@ -275,45 +271,38 @@ document.addEventListener("DOMContentLoaded", () => {
                 row.appendChild(createCell(stat.id));
 
                 row.appendChild(
-                    createImageCell(
-                        stat.video?.thumbnailUrl,
-                        stat.video?.title || "Video thumbnail"
-                    )
+                    createImageCell(stat.thumbnailUrl, stat.title || "Video")
                 );
 
+                row.appendChild(createCell(stat.title || "Unknown"));
+                row.appendChild(createCell(stat.artistName || "Unknown"));
+                row.appendChild(createCell(formatNumber(stat.totalViews)));
+                row.appendChild(createCell(formatNumber(stat.totalLikes)));
+
                 row.appendChild(
-                    createCell(stat.video?.title || "Unknown")
+                    createCell(
+                        stat.viewsToday == null
+                            ? "Not available"
+                            : formatNumber(stat.viewsToday)
+                    )
                 );
 
                 row.appendChild(
                     createCell(
-                        stat.video?.artist?.channelName || "Unknown"
+                        stat.likesToday == null
+                            ? "Not available"
+                            : formatNumber(stat.likesToday)
                     )
                 );
 
-                row.appendChild(
-                    createCell(formatNumber(stat.viewCount))
-                );
-
-                row.appendChild(
-                    createCell(formatNumber(stat.likeCount))
-                );
-
-                row.appendChild(
-                    createCell(formatDate(stat.collectedAt))
-                );
+                row.appendChild(createCell(formatDate(stat.collectedAt)));
 
                 tableBody.appendChild(row);
             });
 
         } catch (error) {
             console.error("Error loading video statistics:", error);
-
-            showTableMessage(
-                tableBody,
-                "Failed to load video statistics.",
-                7
-            );
+            showTableMessage(tableBody, "Failed to load video statistics.", 9);
         }
     }
 
