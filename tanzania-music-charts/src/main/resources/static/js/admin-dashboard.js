@@ -326,7 +326,7 @@ document.addEventListener("DOMContentLoaded", () => {
             tableBody.innerHTML = "";
 
             if (!statistics || statistics.length === 0) {
-                showTableMessage(tableBody, "No video statistics available.", 9);
+                showTableMessage(tableBody, "No video statistics available.", 10);
                 return;
             }
 
@@ -382,7 +382,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         } catch (error) {
             console.error("Error loading video statistics:", error);
-            showTableMessage(tableBody, "Failed to load video statistics.", 9);
+            showTableMessage(tableBody, "Failed to load video statistics.", 10);
         }
     }
 
