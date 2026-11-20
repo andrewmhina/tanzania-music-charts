@@ -78,7 +78,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Display errors inside a table
     function showTableMessage(tableId, message, columnCount) {
-        const tbody = document.getElementById(tableId);
+        const tbody = typeof tableId === "string"
+        ? document.getElementById(tableId)
+        : tableId;
 
         if (!tbody) {
             return;
@@ -424,7 +426,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 fetchData(
                     `${endpoint}?page=${page}&size=${VIDEO_HISTORY_PAGE_SIZE}`
                 ),
-                fetchData(`${endpoint}/count`)
+                fetchValue(`${endpoint}/count`)
             ]);
 
             historyTable.innerHTML = "";
@@ -702,7 +704,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 fetchData(
                     `${endpoint}?page=${page}&size=${CHANNEL_HISTORY_PAGE_SIZE}`
                 ),
-                fetchData(`${endpoint}/count`)
+                fetchValue(`${endpoint}/count`)
             ]);
             historyTable.innerHTML = "";
 
@@ -717,13 +719,13 @@ document.addEventListener("DOMContentLoaded", () => {
                     row.appendChild(createCell(formatNumber(stat.subscriberCount)));
                     row.appendChild(createCell(formatNumber(stat.viewCount)));
                     row.appendChild(createCell(formatNumber(stat.videoCount)));
-                    row.appendChild(createCell(formatNumber(stat.collectedAt)));
+                    row.appendChild(createCell(formatDate(stat.collectedAt)));
 
                     historyTable.appendChild(row);
                 });
             }
 
-            const totalPages = Math.cell(
+            const totalPages = Math.ceil(
                 totalRecords / CHANNEL_HISTORY_PAGE_SIZE
             );
 
@@ -756,7 +758,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         document.getElementById("channelHistoryPreviousBtn")
-            ?.addEventListener("click", () {
+            ?.addEventListener("click", () => {
                 if (currentChannelHistoryId !== null
                     && currentChannelHistoryPage > 0
                 ) {
