@@ -604,7 +604,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 showTableMessage(
                     tableBody,
                     "No channel statistics available.",
-                    7
+                    8
                 );
                 return;
             }
@@ -667,7 +667,7 @@ document.addEventListener("DOMContentLoaded", () => {
             showTableMessage(
                 tableBody,
                 "Failed to load channel statistics.",
-                7
+                8
             );
         }
     }
