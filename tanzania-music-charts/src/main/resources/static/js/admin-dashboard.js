@@ -8,6 +8,7 @@ const CHANNEL_HISTORY_PAGE_SIZE = 20;
 
 document.addEventListener("DOMContentLoaded", () => {
     setupVideoHistoryEvents();
+    setupChannelHistoryEvents();
 
     // API endpoints
     const API = {
