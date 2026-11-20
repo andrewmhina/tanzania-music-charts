@@ -450,7 +450,51 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    function setupVideoHistoryEvents() {
 
+        const tableBody = document.getElementById("videoStatisticsTable");
+
+        if (!tableBody) return;
+
+        tableBody.addEventListener("click", event => {
+
+            const button = event.target.closest(".video-history-btn");
+
+            if (!button) return;
+
+            const videoDatabaseId = button.dataset.videoDatabaseId;
+            const title = button.dataset.videoTitle;
+
+            loadVideoStatisticsHistory(videoDatabaseId, title, 0);
+        });
+
+        document.getElementById("videoHistoryPreviousBtn")
+            ?.addEventListener("click", () => {
+
+                if (currentVideoHistoryId && currentVideoHistoryPage > 0) {
+                    loadVideoStatisticsHistory(
+                        currentVideoHistoryId,
+                        document.getElementById("videoHistoryTitle").textContent
+                            .replace("Statistics History: ", ""),
+                        currentVideoHistoryPage - 1
+                    );
+                }
+            });
+
+        document.getElementById("videoHistoryNextBtn")
+            ?.addEventListener("click", () => {
+
+                if (currentVideoHistoryId !== null) {
+                    loadVideoStatisticsHistory(
+                        currentVideoHistoryId,
+                        document.getElementById("videoHistoryTitle").textContent
+                            .replace("Statistics History: ", ""),
+                        currentVideoHistoryPage + 1
+                    );
+                }
+            });
+    }
+    
     function setupChannelStatisticsSorting() {
 
         const tableBody = document.getElementById("channelStatisticsTable");
