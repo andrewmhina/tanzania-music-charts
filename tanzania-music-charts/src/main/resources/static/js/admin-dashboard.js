@@ -3,6 +3,7 @@ let currentVideoHistoryPage = 0;
 const VIDEO_HISTORY_PAGE_SIZE = 20;
 
 document.addEventListener("DOMContentLoaded", () => {
+    setupVideoHistoryEvents();
 
     // API endpoints
     const API = {
