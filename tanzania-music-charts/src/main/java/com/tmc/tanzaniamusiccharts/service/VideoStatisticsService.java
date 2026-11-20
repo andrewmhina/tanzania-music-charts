@@ -112,6 +112,7 @@ public class VideoStatisticsService {
 
             summaries.add(new VideoStatisticsSummary(
                     latest.getId(),
+                    video.getId(),
                     video.getVideoId(),
                     video.getTitle(),
                     video.getThumbnailUrl(),
