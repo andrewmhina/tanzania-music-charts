@@ -727,6 +727,47 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    function setupChannelHistoryEvents() {
+        const tableBody = document.getElementById("channelStatisticsTable");
+        if (!tableBody) return;
+        tableBody.addEventListener("click", event => {
+            const button = event.target.closest(".channel-history-btn");
+            if (!button) return;
+            loadChannelStatisticsHistory(
+                button.dataset.artistId,
+                button.dataset.artistName,
+                0
+            );
+        });
+
+        document.getElementById("channelHistoryPreviousBtn")
+            ?.addEventListener("click", () {
+                if (currentChannelHistoryId !== null
+                    && currentChannelHistoryPage > 0
+                ) {
+                    loadChannelStatisticsHistory(
+                        currentChannelHistoryId,
+                        document.getElementById("channelHistoryTitle")
+                            .textContent.replace("Statistics History: ", ""),
+                        currentChannelHistoryPage - 1
+                    );
+                }
+            });
+
+            document.getElementById("channelHistoryNextBtn")
+                ?.addEventListener("click", () => {
+                    if (currentChannelHistoryId !== null) {
+                        loadChannelStatisticsHistory(
+                            currentChannelHistoryId,
+                            document.getElementById("channelHistoryTitle")
+                                .textContent.replace("Statistics History: ", ""),
+                            currentChannelHistoryPage + 1
+                        );
+                    }
+                });
+        }
+    }
+
     // Load categories
     async function loadCategories() {
         const tableId = "categoriesTable";
