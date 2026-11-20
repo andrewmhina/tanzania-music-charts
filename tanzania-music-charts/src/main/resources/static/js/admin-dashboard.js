@@ -658,6 +658,75 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    async function loadChannelStatisticsHistory(artistId, artistName, page = 0) {
+        const historySection = document.getElementById(
+            "channelStatisticsHistorySection"
+        );
+
+        const historyTable = document.getElementById(
+            "channelStatisticsHistoryTable"
+        );
+
+        if (!historySection || !historyTable) return;
+
+        currentChannelHistoryId = artistId;
+        currentChannelHistoryPage = page;
+
+        historySection.hidden = false;
+
+        document.getElementById("channelHistoryTitle").textContent =
+            `Statistics History: ${artistName}`;
+
+        historyTable.innerHTML =
+            '<tr><td colspan="5">Loading history...</td></tr>';
+
+        try {
+            const endpoint = 
+                `${API.channelStatistics}/history/${artistId}`;
+            const [records, totalRecords] = await Promise.all([
+                fetchData(
+                    `${endpoint}?page=${page}&size=${CHANNEL_HISTORY_PAGE_SIZE}`
+                ),
+                fetchData(`${endpoint}/count`)
+            ]);
+            historyTable.innerHTML = "";
+
+            if (!records || records.length === 0) {
+                historyTable.innerHTML = 
+                    '<tr><td colspan="5">No historical records found.</td></tr>';
+            } else {
+                records.forEach(stat => {
+                    const row = document.createElement("tr");
+
+                    row.appendChild(createCell(stat.id));
+                    row.appendChild(createCell(formatNumber(stat.subscriberCount)));
+                    row.appendChild(createCell(formatNumber(stat.viewCount)));
+                    row.appendChild(createCell(formatNumber(stat.videoCount)));
+                    row.appendChild(createCell(formatNumber(stat.collectedAt)));
+
+                    historyTable.appendChild(row);
+                });
+            }
+
+            const totalPages = Math.cell(
+                totalRecords / CHANNEL_HISTORY_PAGE_SIZE
+            );
+
+            document.getElementById("channelHistoryPageInfo").textContent = 
+                `Page ${page + 1} of ${Math.max(totalPages, 1)} (${totalRecords} records)`;
+
+                document.getElementById("channelHistoryPreviousBtn").disabled = 
+                    page === 0;
+
+                document.getElementById("channelHistoryNextBtn").disabled = 
+                    page + 1 >= totalPages;
+        } catch (error) {
+            console.error("Error loading channel history:", error);
+            historyTable.innerHTML = 
+                '<tr><td colspan="5">Failed to load history.</td></tr>'
+        }
+    }
+
     // Load categories
     async function loadCategories() {
         const tableId = "categoriesTable";
