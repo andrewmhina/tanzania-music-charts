@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 
 public record VideoStatisticsSummary(
         Long id,
+        Long videoDatabaseId,
         String videoId,
         String title,
         String thumbnailUrl,
