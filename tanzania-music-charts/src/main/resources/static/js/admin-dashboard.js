@@ -373,6 +373,84 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+
+    async function loadVideoStatisticsHistory(videoDatabaseId, title, page = 0) {
+
+        const historySection = document.getElementById(
+            "videoStatisticsHistorySection"
+        );
+
+        const historyTable = document.getElementById(
+            "videoStatisticsHistoryTable"
+        );
+
+        if (!historySection || !historyTable) return;
+
+        currentVideoHistoryId = videoDatabaseId;
+        currentVideoHistoryPage = page;
+
+        historySection.hidden = false;
+
+        document.getElementById("videoHistoryTitle").textContent =
+            `Statistics History: ${title}`;
+
+        historyTable.innerHTML =
+            '<tr><td colspan="4">Loading history...</td></tr>';
+
+        try {
+            const endpoint =
+                `${API.videoStatistics}/history/${videoDatabaseId}`;
+
+            const [records, totalRecords] = await Promise.all([
+                fetchData(
+                    `${endpoint}?page=${page}&size=${VIDEO_HISTORY_PAGE_SIZE}`
+                ),
+                fetchData(`${endpoint}/count`)
+            ]);
+
+            historyTable.innerHTML = "";
+
+            if (!records || records.length === 0) {
+                historyTable.innerHTML =
+                    '<tr><td colspan="4">No historical records found.</td></tr>';
+            } else {
+
+                records.forEach(stat => {
+
+                    const row = document.createElement("tr");
+
+                    row.appendChild(createCell(stat.id));
+                    row.appendChild(createCell(formatNumber(stat.viewCount)));
+                    row.appendChild(createCell(formatNumber(stat.likeCount)));
+                    row.appendChild(createCell(formatDate(stat.collectedAt)));
+
+                    historyTable.appendChild(row);
+                });
+            }
+
+            const totalPages = Math.ceil(
+                totalRecords / VIDEO_HISTORY_PAGE_SIZE
+            );
+
+            document.getElementById("videoHistoryPageInfo").textContent =
+                `Page ${page + 1} of ${Math.max(totalPages, 1)} (${totalRecords} records)`;
+
+            document.getElementById("videoHistoryPreviousBtn").disabled =
+                page === 0;
+
+            document.getElementById("videoHistoryNextBtn").disabled =
+                page + 1 >= totalPages;
+
+        } catch (error) {
+
+            console.error("Error loading video history:", error);
+
+            historyTable.innerHTML =
+                '<tr><td colspan="4">Failed to load history.</td></tr>';
+        }
+    }
+
+
     function setupChannelStatisticsSorting() {
 
         const tableBody = document.getElementById("channelStatisticsTable");
