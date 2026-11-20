@@ -641,6 +641,20 @@ document.addEventListener("DOMContentLoaded", () => {
                 row.appendChild(
                     createCell(formatDate(stat.collectedAt))
                 );
+                const historyCell = document.createElement("td");
+
+                const historyButton = document.createElement("button");
+
+                historyButton.type = "button";
+                historyButton.className = "channel-history-btn";
+                historyButton.textContent = "View History";
+
+                historyButton.dataset.artistId = stat.artist.id;
+                historyButton.dataset.artistName =
+                    stat.artist?.channelName || "Artist";
+
+                historyCell.appendChild(historyButton);
+                row.appendChild(historyCell);
 
                 tableBody.appendChild(row);
             });
