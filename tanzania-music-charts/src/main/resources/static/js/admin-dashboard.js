@@ -371,34 +371,43 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Load channel statistics
     async function loadChannelStatistics() {
-        const tableId = "channelStatisticsTable";
+
+        const tableBody = document.getElementById("channelStatisticsTable");
+
+        if (!tableBody) return;
 
         try {
-            const statistics = await fetchData(`${API.channelStatistics}/latest`);
+            const statistics = await fetchData(
+                `${API.channelStatistics}/latest`
+            );
 
-            document.getElementById(
-                "channelStatisticsCount"
-            ).textContent = formatNumber(statistics.length);
+            tableBody.innerHTML = "";
 
-            const tbody = document.getElementById(tableId);
-            const fragment = document.createDocumentFragment();
+            if (!statistics || statistics.length === 0) {
+                showTableMessage(
+                    tableBody,
+                    "No channel statistics available.",
+                    7
+                );
+                return;
+            }
 
             statistics.forEach(stat => {
-                const artist = stat.artist || {};
+
                 const row = document.createElement("tr");
 
                 row.appendChild(createCell(stat.id));
 
                 row.appendChild(
                     createImageCell(
-                        artist.thumbnailUrl,
-                        artist.channelName,
-                        60,
-                        60
+                        stat.artist?.thumbnailUrl,
+                        stat.artist?.channelName || "Artist"
                     )
                 );
 
-                row.appendChild(createCell(artist.channelName));
+                row.appendChild(
+                    createCell(stat.artist?.channelName || "Unknown")
+                );
 
                 row.appendChild(
                     createCell(formatNumber(stat.subscriberCount))
@@ -416,29 +425,17 @@ document.addEventListener("DOMContentLoaded", () => {
                     createCell(formatDate(stat.collectedAt))
                 );
 
-                fragment.appendChild(row);
+                tableBody.appendChild(row);
             });
 
-            tbody.replaceChildren(fragment);
-
-            if (statistics.length === 0) {
-                showTableMessage(
-                    tableId,
-                    "No channel statistics found.",
-                    7
-                );
-            }
+            setupChannelStatisticsSorting();
 
         } catch (error) {
-            console.error("Channel statistics loading error:", error);
-
-            document.getElementById(
-                "channelStatisticsCount"
-            ).textContent = "Unavailable";
+            console.error("Error loading channel statistics:", error);
 
             showTableMessage(
-                tableId,
-                "Unable to load channel statistics.",
+                tableBody,
+                "Failed to load channel statistics.",
                 7
             );
         }
