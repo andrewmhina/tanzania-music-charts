@@ -361,6 +361,19 @@ document.addEventListener("DOMContentLoaded", () => {
                 );
 
                 row.appendChild(createCell(formatDate(stat.collectedAt)));
+                const historyCell = document.createElement("td");
+
+                const historyButton = document.createElement("button");
+
+                historyButton.type = "button";
+                historyButton.className = "video-history-btn";
+                historyButton.textContent = "View History";
+
+                historyButton.dataset.videoDatabaseId = stat.videoDatabaseId;
+                historyButton.dataset.videoTitle = stat.title || "Video";
+
+                historyCell.appendChild(historyButton);
+                row.appendChild(historyCell);
 
                 tableBody.appendChild(row);
             });
@@ -494,7 +507,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             });
     }
-    
+
     function setupChannelStatisticsSorting() {
 
         const tableBody = document.getElementById("channelStatisticsTable");
