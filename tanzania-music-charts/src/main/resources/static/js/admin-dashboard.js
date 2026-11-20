@@ -2,6 +2,10 @@ let currentVideoHistoryId = null;
 let currentVideoHistoryPage = 0;
 const VIDEO_HISTORY_PAGE_SIZE = 20;
 
+let currentChannelHistoryId = null;
+let currentChannelHistoryPage = 0;
+const CHANNEL_HISTORY_PAGE_SIZE = 20;
+
 document.addEventListener("DOMContentLoaded", () => {
     setupVideoHistoryEvents();
 
