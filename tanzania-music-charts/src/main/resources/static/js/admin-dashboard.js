@@ -369,6 +369,79 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    function setupChannelStatisticsSorting() {
+
+        const tableBody = document.getElementById("channelStatisticsTable");
+
+        if (!tableBody) return;
+
+        const table = tableBody.closest("table");
+
+        if (!table) return;
+
+        const headers = table.querySelectorAll("thead th");
+
+        function sortTable(columnIndex, direction) {
+
+            const rows = Array.from(tableBody.querySelectorAll("tr"));
+
+            rows.sort((rowA, rowB) => {
+
+                const valueA = rowA.cells[columnIndex]?.textContent.trim() || "";
+                const valueB = rowB.cells[columnIndex]?.textContent.trim() || "";
+
+                const numberA = Number(valueA.replace(/,/g, ""));
+                const numberB = Number(valueB.replace(/,/g, ""));
+
+                const validA = valueA !== "" && Number.isFinite(numberA);
+                const validB = valueB !== "" && Number.isFinite(numberB);
+
+                if (!validA && !validB) return 0;
+                if (!validA) return 1;
+                if (!validB) return -1;
+
+                return direction === "asc"
+                    ? numberA - numberB
+                    : numberB - numberA;
+            });
+
+            rows.forEach(row => tableBody.appendChild(row));
+
+            table.dataset.sortColumn = columnIndex;
+            table.dataset.sortDirection = direction;
+        }
+
+        // Subscribers and Channel Views.
+        [3, 4].forEach(columnIndex => {
+
+            const header = headers[columnIndex];
+
+            if (!header) return;
+
+            header.style.cursor = "pointer";
+            header.title = "Click to sort";
+
+            header.onclick = () => {
+
+                const currentColumn = Number(table.dataset.sortColumn);
+                const currentDirection = table.dataset.sortDirection;
+
+                let newDirection = "desc";
+
+                if (currentColumn === columnIndex) {
+                    newDirection = currentDirection === "desc"
+                        ? "asc"
+                        : "desc";
+                }
+
+                sortTable(columnIndex, newDirection);
+            };
+        });
+
+        // Default: Channel Views, highest first.
+        sortTable(4, "desc");
+    }
+
     // Load channel statistics
     async function loadChannelStatistics() {
 
