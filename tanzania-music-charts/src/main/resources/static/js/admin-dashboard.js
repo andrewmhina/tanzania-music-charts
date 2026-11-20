@@ -1,3 +1,7 @@
+let currentVideoHistoryId = null;
+let currentVideoHistoryPage = 0;
+const VIDEO_HISTORY_PAGE_SIZE = 20;
+
 document.addEventListener("DOMContentLoaded", () => {
 
     // API endpoints
