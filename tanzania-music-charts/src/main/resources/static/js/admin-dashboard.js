@@ -361,6 +361,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 tableBody.appendChild(row);
             });
 
+            setupVideoStatisticsSorting();
+
         } catch (error) {
             console.error("Error loading video statistics:", error);
             showTableMessage(tableBody, "Failed to load video statistics.", 9);
