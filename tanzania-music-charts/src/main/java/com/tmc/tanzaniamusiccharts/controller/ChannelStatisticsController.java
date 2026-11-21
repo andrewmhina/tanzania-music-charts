@@ -42,7 +42,7 @@ public class ChannelStatisticsController {
 
     // Get paginated historical statistics for one artist.
     @GetMapping("/history/{artistId}")
-    public List<ChannelStatistics> getChannelStatisticsHistory(
+    public List<ChannelStatisticsHistoryDTO> getChannelStatisticsHistory(
             @PathVariable Long artistId,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size) {
