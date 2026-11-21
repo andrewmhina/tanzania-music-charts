@@ -3,6 +3,7 @@ package com.tmc.tanzaniamusiccharts.controller;
 import com.tmc.tanzaniamusiccharts.dto.VideoStatisticsSummary;
 import com.tmc.tanzaniamusiccharts.entity.VideoStatistics;
 import com.tmc.tanzaniamusiccharts.service.VideoStatisticsService;
+import com.tmc.tanzaniamusiccharts.dto.VideoStatisticsHistoryDTO;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
