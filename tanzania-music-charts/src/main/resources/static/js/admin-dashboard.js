@@ -782,7 +782,6 @@ document.addEventListener("DOMContentLoaded", () => {
                         );
                     }
                 });
-        }
     }
 
     // Load categories
