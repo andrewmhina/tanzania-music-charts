@@ -45,7 +45,7 @@ public class VideoStatisticsController {
 
     // Get paginated historical statistics for one video.
     @GetMapping("/history/{videoId}")
-    public List<VideoStatistics> getVideoStatisticsHistory(
+    public List<VideoStatisticsHistoryDTO> getVideoStatisticsHistory(
             @PathVariable Long videoId,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size) {
