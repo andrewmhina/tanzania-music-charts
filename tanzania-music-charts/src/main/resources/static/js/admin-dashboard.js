@@ -734,9 +734,18 @@ document.addEventListener("DOMContentLoaded", () => {
                     const row = document.createElement("tr");
 
                     row.appendChild(createCell(stat.id));
-                    row.appendChild(createCell(formatNumber(stat.subscriberCount)));
-                    row.appendChild(createCell(formatNumber(stat.viewCount)));
-                    row.appendChild(createCell(formatNumber(stat.videoCount)));
+                    row.appendChild(createMetricCell(
+                        stat.subscriberCount,
+                        stat.subscribersChanged
+                ));
+                    row.appendChild(createMetricCell(
+                        stat.viewCount,
+                        stat.viewsChanged
+                ));
+                    row.appendChild(createMetricCell(
+                        stat.videoCount,
+                        stat.videosChanged
+                ));
                     row.appendChild(createCell(formatDate(stat.collectedAt)));
 
                     historyTable.appendChild(row);
