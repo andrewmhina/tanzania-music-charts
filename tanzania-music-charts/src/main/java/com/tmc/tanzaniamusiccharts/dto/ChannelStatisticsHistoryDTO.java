@@ -2,7 +2,7 @@ package com.tmc.tanzaniamusiccharts.dto;
 
 import java.time.LocalDateTime;
 
-public record ChannelStatisticsHistoryDTO {
+public record ChannelStatisticsHistoryDTO (
     Long id,
     Long subscriberCount,
     Long viewCount,
@@ -11,4 +11,5 @@ public record ChannelStatisticsHistoryDTO {
     boolean subscribersChanged,
     boolean viewsChanged,
     boolean videosChanged
-} {}
+) {
+}
