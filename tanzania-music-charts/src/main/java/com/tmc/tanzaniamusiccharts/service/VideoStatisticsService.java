@@ -4,12 +4,14 @@ import com.tmc.tanzaniamusiccharts.entity.VideoStatistics;
 import com.tmc.tanzaniamusiccharts.entity.Video;
 import com.tmc.tanzaniamusiccharts.repository.VideoStatisticsRepository;
 import com.tmc.tanzaniamusiccharts.dto.VideoStatisticsSummary;
+import com.tmc.tanzaniamusiccharts.dto.VideoStatisticsHistoryDTO;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
+import java.util.Objects;
 import java.util.ArrayList;
 
 @Service
