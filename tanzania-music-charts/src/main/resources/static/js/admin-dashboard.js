@@ -50,6 +50,22 @@ document.addEventListener("DOMContentLoaded", () => {
         return td;
     }
 
+    // Create a metric cell with conditional bold formatting
+    function createMetricCell(value, changed) {
+        const cell = document.createElement("td");
+        const text = formatNumber(value);
+
+        if (changed) {
+            const strong = document.createElement("strong");
+            strong.textContent = text;
+            cell.appendChild(strong);
+        } else {
+            cell.textContent = text;
+        }
+
+        return cell;
+    }
+
     // Create an image cell
     function createImageCell(url, alt, width = 100, height = 56) {
         const td = document.createElement("td");
