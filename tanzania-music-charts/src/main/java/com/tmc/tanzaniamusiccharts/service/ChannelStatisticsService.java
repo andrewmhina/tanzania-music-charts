@@ -60,15 +60,65 @@ public class ChannelStatisticsService {
 
     // Get paginated historical statistics for one artist channel.
     @Transactional(readOnly = true)
-    public List<ChannelStatistics> getChannelStatisticsHistory(
+    public List<ChannelStatisticsHistoryDTO> getChannelStatisticsHistory(
             Long artistId, int page, int size) {
 
-        return channelStatisticsRepository
+        int safePage = Math.max(page, 0);
+        int safeSize = Math.max(size, 1);
+
+        List<ChannelStatistics> currentPage = channelStatisticsRepository
                 .findByArtist_IdOrderByCollectedAtDescIdDesc(
                         artistId,
-                        PageRequest.of(
-                                Math.max(page, 0),
-                                Math.max(size, 1)));
+                        PageRequest.of(safePage, safeSize));
+
+        List<ChannelStatistics> nextPage = channelStatisticsRepository
+                .findByArtist_IdOrderByCollectedAtDescIdDesc(
+                        artistId,
+                        PageRequest.of(safePage + 1, safeSize));
+
+        List<ChannelStatisticsHistoryDTO> history = new ArrayList<>();
+
+        for (int i = 0; i < currentPage.size(); i++) {
+
+            ChannelStatistics current = currentPage.get(i);
+            ChannelStatistics older = null;
+
+            if (i + 1 < currentPage.size()) {
+                older = currentPage.get(i + 1);
+            } else if (!nextPage.isEmpty()) {
+                older = nextPage.get(0);
+            }
+
+            boolean subscribersChanged = older != null
+                && !Objects.equals(
+                        current.getSubscriberCount(),
+                        older.getSubscriberCount()
+                );
+
+            boolean viewsChanged = older != null
+                && !Objects.equals(
+                        current.getViewCount(),
+                        older.getViewCount()
+                );
+
+            boolean videosChanged = older != null
+                && !Objects.equals(
+                        current.getVideoCount(),
+                        older.getVideoCount()
+                );
+
+            history.add(new ChannelStatisticsHistoryDTO(
+                current.getId(),
+                current.getSubscriberCount(),
+                current.getViewCount(),
+                current.getVideoCount(),
+                current.getCollectedAt(),
+                subscribersChanged,
+                viewsChanged,
+                videosChanged
+            ));
+        }
+        return history;
     }
 
     // Count historical statistics records for one artist channel.
