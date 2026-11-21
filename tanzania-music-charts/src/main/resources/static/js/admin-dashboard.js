@@ -115,6 +115,18 @@ document.addEventListener("DOMContentLoaded", () => {
         return data;
     }
 
+    // Retrieve a single value from an API endpoint
+    async function fetchValue(url) {
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error(
+                `Request failed: ${url} (${response.status})`
+            );
+        }
+        return await response.json();
+    }
+
     // Sidebar navigation
     function setupSidebarNavigation() {
         const navItems = document.querySelectorAll(".nav-item");
