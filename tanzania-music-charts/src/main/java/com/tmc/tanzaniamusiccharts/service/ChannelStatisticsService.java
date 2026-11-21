@@ -4,6 +4,7 @@ import com.tmc.tanzaniamusiccharts.entity.Artist;
 import com.tmc.tanzaniamusiccharts.entity.ChannelStatistics;
 import com.tmc.tanzaniamusiccharts.repository.ArtistRepository;
 import com.tmc.tanzaniamusiccharts.repository.ChannelStatisticsRepository;
+import com.tmc.tanzaniamusiccharts.dto.ChannelStatisticsHistoryDTO;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -12,6 +13,8 @@ import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Optional;
+import java.util.ArrayList;
+import java.util.Objects;
 
 @Service
 @Transactional
