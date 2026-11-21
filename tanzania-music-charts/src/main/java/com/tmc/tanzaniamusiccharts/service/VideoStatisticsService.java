@@ -55,13 +55,53 @@ public class VideoStatisticsService {
 
     // Get paginated historical statistics for one video.
     @Transactional(readOnly = true)
-    public List<VideoStatistics> getVideoStatisticsHistory(
+    public List<VideoStatisticsHistoryDTO> getVideoStatisticsHistory(
             Long videoId, int page, int size) {
 
-        return videoStatisticsRepository
-                .findByVideo_IdOrderByCollectedAtDescIdDesc(
+        int safePage = Math.max(page, 0);
+        int safeSize = Math.max(size, 1);
+
+        List<VideoStatistics> currentPage = 
+                videoStatisticsRepository
+                    .findByVideo_IdOrderByCollectedAtDescIdDesc(
                         videoId,
-                        PageRequest.of(Math.max(page, 0), Math.max(size, 1)));
+                        PageRequest.of(safePage, safeSize)
+                    );
+        List<VideoStatistics> nextPage = 
+                videoStatisticsRepository 
+                    .findByVideo_IdOrderByCollectedAtDescIdDesc(
+                        videoId,
+                        PageRequest.of(safePage + 1, safeSize)
+                    );
+        List<VideoStatisticsHistoryDTO> history = new ArrayList<>();
+        for (int i = 0; i < currentPage.size(); i++) {
+            VideoStatistics current = currentPage.get(i);
+            VideoStatistics older = null;
+            if (i + 1 < currentPage.size()) {
+                older = currentPage.get(i + 1);
+            } else if (!nextPage.isEmpty()) {
+                older = nextPage.get(0);
+            }
+            boolean viewsChanged = older != null
+                && !Objects.equals(
+                    current.getViewCount(),
+                    older.getViewCount()
+                );
+            boolean likesChanged = older != null 
+                && !Objects.equals(
+                    current.getLikeCount(),
+                    older.getLikeCount()
+                );
+            history.add(new VideoStatisticsHistoryDTO(
+                current.getId(),
+                current.getViewCount(),
+                current.getLikeCount(),
+                current.getCollectedAt(),
+                viewsChanged,
+                likesChanged
+            ));
+        }
+        return history;
     }
 
     // Count historical statistics records for one video.
