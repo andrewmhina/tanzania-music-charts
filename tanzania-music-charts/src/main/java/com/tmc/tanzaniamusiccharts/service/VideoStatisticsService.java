@@ -9,6 +9,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
+import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
 import java.util.Objects;
@@ -110,6 +111,7 @@ public class VideoStatisticsService {
         return videoStatisticsRepository.countByVideo_Id(videoId);
     }
 
+    // Get the latest video statistics with daily metrics.
     @Transactional(readOnly = true)
     public List<VideoStatisticsSummary> getLatestVideoStatisticsWithDailyMetrics() {
 
@@ -121,30 +123,75 @@ public class VideoStatisticsService {
 
             Video video = latest.getVideo();
 
+            // Calculate the target time: 24 hours before the latest snapshot.
             LocalDateTime comparisonTime = latest.getCollectedAt().minusHours(24);
 
-            Optional<VideoStatistics> previous = videoStatisticsRepository
+            // Find the closest snapshot at or before the target time.
+            Optional<VideoStatistics> before = videoStatisticsRepository
                     .findTopByVideo_IdAndCollectedAtLessThanEqualOrderByCollectedAtDescIdDesc(
                             video.getId(),
                             comparisonTime);
 
+            // Find the closest snapshot at or after the target time.
+            Optional<VideoStatistics> after = videoStatisticsRepository
+                    .findTopByVideo_IdAndCollectedAtGreaterThanEqualOrderByCollectedAtAscIdAsc(
+                            video.getId(),
+                            comparisonTime);
+
+            VideoStatistics older = null;
+
+            // Compare the available snapshots and choose the closest one.
+            if (before.isPresent() && after.isPresent()) {
+
+                VideoStatistics beforeRecord = before.get();
+                VideoStatistics afterRecord = after.get();
+
+                Duration beforeDifference = Duration.between(
+                        beforeRecord.getCollectedAt(),
+                        comparisonTime);
+
+                Duration afterDifference = Duration.between(
+                        comparisonTime,
+                        afterRecord.getCollectedAt());
+
+                older = beforeDifference.compareTo(afterDifference) <= 0
+                        ? beforeRecord
+                        : afterRecord;
+
+            } else if (before.isPresent()) {
+                older = before.get();
+
+            } else if (after.isPresent()) {
+                older = after.get();
+            }
+
             Long viewsToday = null;
             Long likesToday = null;
 
-            if (previous.isPresent()) {
+            // Accept the comparison only when it is within 30 minutes.
+            if (older != null) {
 
-                VideoStatistics older = previous.get();
+                Duration difference = Duration.between(
+                        comparisonTime,
+                        older.getCollectedAt()).abs();
 
-                if (latest.getViewCount() != null
-                        && older.getViewCount() != null) {
-                    viewsToday = latest.getViewCount()
-                            - older.getViewCount();
-                }
+                if (difference.compareTo(Duration.ofMinutes(30)) <= 0) {
 
-                if (latest.getLikeCount() != null
-                        && older.getLikeCount() != null) {
-                    likesToday = latest.getLikeCount()
-                            - older.getLikeCount();
+                    // Calculate views independently.
+                    if (latest.getViewCount() != null
+                            && older.getViewCount() != null) {
+
+                        viewsToday = latest.getViewCount()
+                                - older.getViewCount();
+                    }
+
+                    // Calculate likes independently.
+                    if (latest.getLikeCount() != null
+                            && older.getLikeCount() != null) {
+
+                        likesToday = latest.getLikeCount()
+                                - older.getLikeCount();
+                    }
                 }
             }
 
