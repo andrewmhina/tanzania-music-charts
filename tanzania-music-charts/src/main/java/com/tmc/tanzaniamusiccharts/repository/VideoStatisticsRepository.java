@@ -43,4 +43,9 @@ public interface VideoStatisticsRepository
     Optional<VideoStatistics> findTopByVideo_IdAndCollectedAtLessThanEqualOrderByCollectedAtDescIdDesc(
             Long videoId,
             LocalDateTime collectedAt);
+
+    // Get the closest snapshot at or after a specified time.
+    Optional<VideoStatistics> findTopByVideo_IdAndCollectedAtGreaterThanEqualOrderByCollectedAtAscIdAsc(
+            Long videoId,
+            LocalDateTime collectedAt);
 }
