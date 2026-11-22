@@ -1,17 +1,25 @@
 package com.tmc.tanzaniamusiccharts.service;
 
+import com.tmc.tanzaniamusiccharts.entity.Artist;
 import com.tmc.tanzaniamusiccharts.entity.Video;
+import com.tmc.tanzaniamusiccharts.repository.ArtistRepository;
 import com.tmc.tanzaniamusiccharts.repository.VideoRepository;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
 @Service
 public class VideoService {
-    private final VideoRepository videoRepository;
 
-    public VideoService(VideoRepository videoRepository) {
+    private final VideoRepository videoRepository;
+    private final ArtistRepository artistRepository;
+
+    public VideoService(
+            VideoRepository videoRepository,
+            ArtistRepository artistRepository) {
         this.videoRepository = videoRepository;
+        this.artistRepository = artistRepository;
     }
 
     // Get all videos
@@ -31,6 +39,18 @@ public class VideoService {
 
     // Add a new video
     public Video saveVideo(Video video) {
+
+        if (video.getArtist() == null || video.getArtist().getId() == null) {
+            throw new IllegalArgumentException(
+                    "An existing artist ID must be provided for the video.");
+        }
+
+        Artist artist = artistRepository.findById(video.getArtist().getId())
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "Artist not found with ID: " + video.getArtist().getId()));
+
+        video.setArtist(artist);
+
         return videoRepository.save(video);
     }
 
