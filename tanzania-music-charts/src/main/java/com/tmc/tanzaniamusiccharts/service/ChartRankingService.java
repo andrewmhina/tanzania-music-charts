@@ -6,7 +6,19 @@ import com.tmc.tanzaniamusiccharts.repository.VideoStatisticsRepository;
 import com.tmc.tanzaniamusiccharts.repository.ChannelStatisticsRepository;
 import com.tmc.tanzaniamusiccharts.repository.CategoryRepository;
 import com.tmc.tanzaniamusiccharts.repository.VideoCategoryRepository;
+import com.tmc.tanzaniamusiccharts.entity.ChartEntry;
+import com.tmc.tanzaniamusiccharts.entity.ChartSnapshot;
+import com.tmc.tanzaniamusiccharts.entity.Category;
+import com.tmc.tanzaniamusiccharts.entity.VideoCategory;
+import com.tmc.tanzaniamusiccharts.entity.VideoStatistics;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 public class ChartRankingService {
