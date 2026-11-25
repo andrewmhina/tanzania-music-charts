@@ -279,10 +279,11 @@
                 </section>
 
                 <!-- CATEGORIES -->
-                <section id="categories" class="dashboard-section">                
-                    <h2>Category Management</h2>                
-                    <p>Manage the music video categories used by TMC.</p>               
-                    <div class="table-container">              
+                <section id="categories" class="dashboard-section">
+                    <h2>Category Management</h2>
+                    <p>Manage the music video categories used by TMC.</p>
+                
+                    <div class="table-container">
                         <table>
                             <thead>
                                 <tr>
@@ -296,26 +297,56 @@
                                     <td colspan="2">Categories will load here.</td>
                                 </tr>
                             </tbody>
-                        </table>               
+                        </table>
                     </div>
                 
-                    <h3>Video Category Assignments</h3>                
-                    <div class="table-container">               
+                    <!-- VIDEO CATEGORY ASSIGNMENT FORM -->
+                    <h3>Assign Categories to Videos</h3>
+                
+                    <div class="category-assignment-form">
+                
+                        <label for="categoryVideoSelect">
+                            Select Music Video
+                        </label>
+                
+                        <select id="categoryVideoSelect">
+                            <option value="">Loading videos...</option>
+                        </select>
+                
+                        <p>Select one or more categories for this video:</p>
+                
+                        <div id="categoryCheckboxes">
+                            Loading categories...
+                        </div>
+                
+                        <button id="saveVideoCategoriesBtn" type="button">
+                            Save Assignments
+                        </button>
+                
+                        <p id="categoryAssignmentMessage"></p>
+                
+                    </div>
+                
+                    <!-- EXISTING VIDEO CATEGORY ASSIGNMENTS -->
+                    <h3>Video Category Assignments</h3>
+                
+                    <div class="table-container">
                         <table>
                             <thead>
                                 <tr>
                                     <th>Video</th>
                                     <th>Category</th>
+                                    <th>Action</th>
                                 </tr>
                             </thead>
                 
                             <tbody id="videoCategoriesTable">
                                 <tr>
-                                    <td colspan="2">Assignments will load here.</td>
+                                    <td colspan="3">Assignments will load here.</td>
                                 </tr>
                             </tbody>
-                        </table>               
-                    </div>               
+                        </table>
+                    </div>
                 </section>
 
                 <!-- COLLECTION LOGS -->
