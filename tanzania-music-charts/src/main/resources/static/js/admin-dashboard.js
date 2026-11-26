@@ -640,6 +640,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 `${API.channelStatistics}/latest`
             );
 
+            const statisticsCount = await fetchValue(`${API.channelStatistics}/count`);
+
+            document.getElementById("channelStatisticsCount").textContent =
+                statisticsCount;
+
             tableBody.innerHTML = "";
 
             if (!statistics || statistics.length === 0) {
