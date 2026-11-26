@@ -287,6 +287,105 @@ button {
     max-width: 350px;
 }
 
+/* Statistics history buttons */
+.video-history-btn,
+.channel-history-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 115px;
+    padding: 8px 13px;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.video-history-btn:hover,
+.channel-history-btn:hover {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+/* Delete category assignment button */
+.delete-video-category-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 75px;
+    padding: 7px 12px;
+    border: 1px solid #dc3545;
+    border-radius: 6px;
+    background: #fff1f2;
+    color: #c62838;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.delete-video-category-btn:hover {
+    background: #dc3545;
+    color: #ffffff;
+}
+
+.video-history-btn:disabled,
+.channel-history-btn:disabled,
+.delete-video-category-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Category assignment checkboxes */
+#categoryCheckboxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 12px 0;
+}
+
+#categoryCheckboxes label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 13px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #f8faff;
+    color: var(--text);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#categoryCheckboxes label:hover {
+    border-color: var(--accent);
+    background: var(--primary-light);
+}
+
+#categoryCheckboxes input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+/* Categories navigation */
+.nav-item[data-section="categories"] {
+    position: relative;
+}
+
+.nav-item[data-section="categories"].active {
+    background: #ffffff;
+    color: var(--primary);
+    box-shadow: inset 3px 0 0 var(--accent);
+}
+
 /* Responsive layout */
 @media (max-width: 1000px) {
     .overview-cards {
