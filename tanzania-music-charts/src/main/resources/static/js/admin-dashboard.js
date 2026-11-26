@@ -888,6 +888,19 @@ document.addEventListener("DOMContentLoaded", () => {
                     createCell(assignment.category?.name)
                 );
 
+                const actionCell = document.createElement("td");
+                const deleteButton = document.createElement("button");
+
+                deleteButton.type = "button";
+                deleteButton.className = "delete-video-category-btn";
+                deleteButton.textContent = "Delete";
+
+                deleteButton.dataset.videoId = assignment.video?.id;
+                deleteButton.dataset.categoryId = assignment.category?.id;
+
+                actionCell.appendChild(deleteButton);
+                row.appendChild(actionCell);
+
                 fragment.appendChild(row);
             });
 
@@ -897,7 +910,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 showTableMessage(
                     tableId,
                     "No video-category assignments found.",
-                    2
+                    3
                 );
             }
 
@@ -907,7 +920,7 @@ document.addEventListener("DOMContentLoaded", () => {
             showTableMessage(
                 tableId,
                 "Unable to load video-category assignments.",
-                2
+                3
             );
         }
     }
