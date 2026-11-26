@@ -359,6 +359,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 `${API.videoStatistics}/latest`
             );
 
+            const statisticsCount = await fetchValue(`${API.videoStatistics}/count`);
+
+            document.getElementById("videoStatisticsCount").textContent =
+                statisticsCount;
+
             tableBody.innerHTML = "";
 
             if (!statistics || statistics.length === 0) {
