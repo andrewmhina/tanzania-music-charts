@@ -40,6 +40,12 @@ public class ChannelStatisticsController {
         return channelStatisticsService.getLatestChannelStatistics();
     }
 
+    // Count all historical channel statistics records.
+    @GetMapping("/count")
+    public long countAllChannelStatistics() {
+        return channelStatisticsService.countAllChannelStatistics();
+    }
+
     // Get paginated historical statistics for one artist.
     @GetMapping("/history/{artistId}")
     public List<ChannelStatisticsHistoryDTO> getChannelStatisticsHistory(
