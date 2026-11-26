@@ -30,13 +30,24 @@ document.addEventListener("DOMContentLoaded", () => {
         return Number(value).toLocaleString();
     }
 
-    // Format dates
+    // Format UTC dates using the browser's local timezone.
     function formatDate(value) {
         if (!value) {
             return "N/A";
         }
 
-        const date = new Date(value);
+        let timestamp = value;
+
+        // Treat timezone-naive ISO timestamps as UTC.
+        if (
+            typeof timestamp === "string" &&
+            /^\d{4}-\d{2}-\d{2}T/.test(timestamp) &&
+            !/(Z|[+-]\d{2}:\d{2})$/i.test(timestamp)
+        ) {
+            timestamp += "Z";
+        }
+
+        const date = new Date(timestamp);
 
         return isNaN(date.getTime())
             ? value
