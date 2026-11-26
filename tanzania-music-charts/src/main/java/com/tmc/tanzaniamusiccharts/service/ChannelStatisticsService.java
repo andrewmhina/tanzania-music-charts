@@ -127,6 +127,12 @@ public class ChannelStatisticsService {
         return channelStatisticsRepository.countByArtist_Id(artistId);
     }
 
+    // Count all historical channel statistics records.
+    @Transactional(readOnly = true)
+    public long countAllChannelStatistics() {
+        return channelStatisticsRepository.count();
+    }
+
     // Collect and save current statistics for all registered channels.
     public void collectAllChannelStatistics() {
 
