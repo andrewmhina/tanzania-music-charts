@@ -42,6 +42,11 @@ public class VideoStatisticsController {
                 .getLatestVideoStatisticsWithDailyMetrics();
     }
 
+    // Count all historical video statistics records.
+    @GetMapping("/count")
+    public long countAllVideoStatistics() {
+        return videoStatisticsService.countAllVideoStatistics();
+    }
 
     // Get paginated historical statistics for one video.
     @GetMapping("/history/{videoId}")
