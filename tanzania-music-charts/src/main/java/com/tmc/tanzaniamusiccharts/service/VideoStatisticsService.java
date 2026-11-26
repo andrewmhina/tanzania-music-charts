@@ -111,6 +111,12 @@ public class VideoStatisticsService {
         return videoStatisticsRepository.countByVideo_Id(videoId);
     }
 
+    // Count all historical video statistics records.
+    @Transactional(readOnly = true)
+    public long countAllVideoStatistics() {
+        return videoStatisticsRepository.count();
+    }
+
     // Get the latest video statistics with daily metrics.
     @Transactional(readOnly = true)
     public List<VideoStatisticsSummary> getLatestVideoStatisticsWithDailyMetrics() {
