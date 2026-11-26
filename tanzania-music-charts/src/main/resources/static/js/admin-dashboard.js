@@ -925,6 +925,314 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    // Manage video-category assignments
+    function setupVideoCategoryAssignment() {
+
+        const videoSelect = document.getElementById("categoryVideoSelect");
+        const checkboxContainer = document.getElementById("categoryCheckboxes");
+        const saveButton = document.getElementById("saveVideoCategoriesBtn");
+        const message = document.getElementById("categoryAssignmentMessage");
+        const assignmentsTable = document.getElementById("videoCategoriesTable");
+
+        if (
+            !videoSelect ||
+            !checkboxContainer ||
+            !saveButton ||
+            !message ||
+            !assignmentsTable
+        ) {
+            return;
+        }
+
+        // Load videos and categories into the form
+        async function loadAssignmentOptions() {
+
+            try {
+                const [videos, categories] = await Promise.all([
+                    fetchData(API.videos),
+                    fetchData(API.categories)
+                ]);
+
+                videoSelect.replaceChildren();
+
+                const defaultOption = document.createElement("option");
+                defaultOption.value = "";
+                defaultOption.textContent = "Select a music video";
+
+                videoSelect.appendChild(defaultOption);
+
+                videos.forEach(video => {
+                    const option = document.createElement("option");
+
+                    option.value = video.id;
+                    option.textContent =
+                        `${video.title} — ${video.artist?.channelName || "Unknown artist"}`;
+
+                    videoSelect.appendChild(option);
+                });
+
+                checkboxContainer.replaceChildren();
+
+                if (categories.length === 0) {
+                    checkboxContainer.textContent = "No categories available.";
+                    return;
+                }
+
+                categories.forEach(category => {
+
+                    const label = document.createElement("label");
+                    const checkbox = document.createElement("input");
+
+                    checkbox.type = "checkbox";
+                    checkbox.className = "video-category-checkbox";
+                    checkbox.value = category.id;
+
+                    label.appendChild(checkbox);
+                    label.appendChild(
+                        document.createTextNode(` ${category.name}`)
+                    );
+
+                    checkboxContainer.appendChild(label);
+                    checkboxContainer.appendChild(
+                        document.createElement("br")
+                    );
+                });
+
+            } catch (error) {
+                console.error("Category assignment options error:", error);
+
+                videoSelect.innerHTML =
+                    '<option value="">Unable to load videos</option>';
+
+                checkboxContainer.textContent =
+                    "Unable to load categories.";
+            }
+        }
+
+        // Display existing assignments for the selected video
+        async function loadSelectedVideoCategories() {
+
+            const videoId = videoSelect.value;
+
+            const checkboxes = checkboxContainer.querySelectorAll(
+                ".video-category-checkbox"
+            );
+
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = false;
+            });
+
+            message.textContent = "";
+
+            if (!videoId) {
+                return;
+            }
+
+            try {
+                const assignments = await fetchData(API.videoCategories);
+
+                const assignedCategoryIds = assignments
+                    .filter(assignment =>
+                        String(assignment.video?.id) === String(videoId)
+                    )
+                    .map(assignment =>
+                        String(assignment.category?.id)
+                    );
+
+                checkboxes.forEach(checkbox => {
+                    checkbox.checked = assignedCategoryIds.includes(
+                        String(checkbox.value)
+                    );
+                });
+
+            } catch (error) {
+                console.error("Selected video categories error:", error);
+
+                message.textContent =
+                    "Unable to load existing category assignments.";
+            }
+        }
+
+        // Update checkboxes when the administrator selects a video
+        videoSelect.addEventListener("change", () => {
+            loadSelectedVideoCategories();
+        });
+
+        // Save category assignments
+        saveButton.addEventListener("click", async () => {
+
+            const videoId = videoSelect.value;
+
+            if (!videoId) {
+                message.textContent = "Please select a music video.";
+                return;
+            }
+
+            const selectedCategoryIds = Array.from(
+                checkboxContainer.querySelectorAll(
+                    ".video-category-checkbox:checked"
+                )
+            ).map(checkbox => String(checkbox.value));
+
+            const originalText = saveButton.textContent;
+
+            saveButton.disabled = true;
+            saveButton.textContent = "Saving...";
+            message.textContent = "";
+
+            try {
+                // Retrieve current assignments for this video
+                const assignments = await fetchData(API.videoCategories);
+
+                const currentAssignments = assignments.filter(
+                    assignment =>
+                        String(assignment.video?.id) === String(videoId)
+                );
+
+                const currentCategoryIds = currentAssignments.map(
+                    assignment => String(assignment.category?.id)
+                );
+
+                // Identify new assignments
+                const categoriesToAdd = selectedCategoryIds.filter(
+                    categoryId =>
+                        !currentCategoryIds.includes(categoryId)
+                );
+
+                // Identify assignments that should be removed
+                const assignmentsToRemove = currentAssignments.filter(
+                    assignment =>
+                        !selectedCategoryIds.includes(
+                            String(assignment.category?.id)
+                        )
+                );
+
+                // Create new assignments
+                for (const categoryId of categoriesToAdd) {
+
+                    const response = await fetch(API.videoCategories, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            video: {
+                                id: Number(videoId)
+                            },
+                            category: {
+                                id: Number(categoryId)
+                            }
+                        })
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(
+                            `Unable to assign category ${categoryId}.`
+                        );
+                    }
+                }
+
+                // Remove assignments that were unchecked
+                for (const assignment of assignmentsToRemove) {
+
+                    const categoryId = assignment.category?.id;
+
+                    const response = await fetch(
+                        `${API.videoCategories}/${videoId}/${categoryId}`,
+                        {
+                            method: "DELETE"
+                        }
+                    );
+
+                    if (!response.ok) {
+                        throw new Error(
+                            `Unable to remove category ${categoryId}.`
+                        );
+                    }
+                }
+
+                await loadVideoCategories();
+                await loadSelectedVideoCategories();
+
+                message.textContent =
+                    "Video categories saved successfully.";
+
+            } catch (error) {
+                console.error("Saving video categories error:", error);
+
+                message.textContent =
+                    "Unable to save all category assignments. Please refresh and check the assignments.";
+
+                await loadVideoCategories();
+                await loadSelectedVideoCategories();
+
+            } finally {
+                saveButton.disabled = false;
+                saveButton.textContent = originalText;
+            }
+        });
+
+        // Delete an assignment from the assignments table
+        assignmentsTable.addEventListener("click", async event => {
+
+            const button = event.target.closest(
+                ".delete-video-category-btn"
+            );
+
+            if (!button) {
+                return;
+            }
+
+            const videoId = button.dataset.videoId;
+            const categoryId = button.dataset.categoryId;
+
+            if (!videoId || !categoryId) {
+                return;
+            }
+
+            if (!confirm("Remove this category assignment?")) {
+                return;
+            }
+
+            button.disabled = true;
+
+            try {
+                const response = await fetch(
+                    `${API.videoCategories}/${videoId}/${categoryId}`,
+                    {
+                        method: "DELETE"
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error(
+                        `Delete request failed (${response.status})`
+                    );
+                }
+
+                await loadVideoCategories();
+
+                if (String(videoSelect.value) === String(videoId)) {
+                    await loadSelectedVideoCategories();
+                }
+
+                message.textContent =
+                    "Category assignment removed successfully.";
+
+            } catch (error) {
+                console.error("Deleting video category error:", error);
+
+                message.textContent =
+                    "Unable to remove this category assignment.";
+
+                button.disabled = false;
+            }
+        });
+
+        // Initial loading
+        loadAssignmentOptions();
+    }
+
     // Load collection logs
     async function loadCollectionLogs() {
         const tableId = "collectionLogsTable";
