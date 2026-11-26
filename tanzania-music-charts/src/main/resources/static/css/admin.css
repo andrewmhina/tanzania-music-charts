@@ -386,6 +386,58 @@ button {
     box-shadow: inset 3px 0 0 var(--accent);
 }
 
+/* Video selection dropdown */
+#categoryVideoSelect {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    padding: 12px 14px;
+    margin: 10px 0 18px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background-color: #ffffff;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#categoryVideoSelect:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(40, 120, 208, 0.12);
+}
+
+/* Save category assignments button */
+#saveVideoCategoriesBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 160px;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 7px;
+    background: var(--primary);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+#saveVideoCategoriesBtn:hover {
+    background: var(--accent);
+    transform: translateY(-1px);
+}
+
+#saveVideoCategoriesBtn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
 /* Responsive layout */
 @media (max-width: 1000px) {
     .overview-cards {
