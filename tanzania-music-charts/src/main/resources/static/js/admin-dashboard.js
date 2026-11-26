@@ -1336,6 +1336,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Initialize dashboard
     setupSidebarNavigation();
+    setupVideoCategoryAssignment();
 
     loadArtists();
     loadVideos();
