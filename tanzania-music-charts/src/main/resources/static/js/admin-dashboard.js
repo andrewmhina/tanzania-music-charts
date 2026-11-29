@@ -1133,6 +1133,48 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
+        // Search videos as the administrator types
+        if (searchInput) {
+            let searchTimeout;
+
+            searchInput.addEventListener("input", () => {
+
+                clearTimeout(searchTimeout);
+
+                searchTimeout = setTimeout(async () => {
+
+                    currentSearch = searchInput.value.trim();
+
+                    // Clear the previous selection and its checkboxes
+                    videoSelect.value = "";
+
+                    checkboxContainer.querySelectorAll(
+                        ".video-category-checkbox"
+                    ).forEach(checkbox => {
+                        checkbox.checked = false;
+                    });
+
+                    message.textContent = "";
+
+                    await loadVideosPage(true);
+                }, 400);
+            });
+        }
+
+        // Load the next page of videos
+        if (loadMoreButton) {
+            loadMoreButton.addEventListener("click", async () => {
+
+                if (currentPage + 1 >= totalPages) {
+                    return;
+                }
+
+                currentPage++;
+
+                await loadVideosPage(false);
+            });
+        }
+
         // Update checkboxes when the administrator selects a video
         videoSelect.addEventListener("change", () => {
             loadSelectedVideoCategories();
