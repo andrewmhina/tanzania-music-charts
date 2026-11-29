@@ -60,4 +60,14 @@ public class VideoService {
     public void deleteVideo(Long id) {
         videoRepository.deleteById(id);
     }
+
+    // Search videos with pagination
+    public Page<Video> searchVideos(String searchTerm, Pageable pageable) {
+
+        if (searchTerm == null || searchTerm.trim().isEmpty()) {
+            return videoRepository.findAll(pageable);
+        }
+
+        return videoRepository.searchVideos(searchTerm.trim(), pageable);
+    }
 }
