@@ -1070,7 +1070,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     size: 20
                 });
 
-                const result = await fetchData(
+                const result = await fetchPageData(
                     `${API.videos}/search?${params.toString()}`
                 );
 
