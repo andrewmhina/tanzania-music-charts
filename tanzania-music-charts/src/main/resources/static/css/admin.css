@@ -427,6 +427,16 @@ button {
     transition: background 0.2s ease, color 0.2s ease;
 }
 
+#categoryVideoLoadMore:hover {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+#categoryVideoLoadMore:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
 /* Save category assignments button */
 #saveVideoCategoriesBtn {
     display: inline-flex;
