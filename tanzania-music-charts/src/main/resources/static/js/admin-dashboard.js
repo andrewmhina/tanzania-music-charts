@@ -1004,6 +1004,88 @@ document.addEventListener("DOMContentLoaded", () => {
                         );
                     });
                 }
+
+                await loadVideosPage(true);
+            } catch (error) {
+                console.error("Category assignment options error:", error);
+
+                videoSelect.innerHTML = 
+                    '<option value="">Unable to load videos</option>';
+
+                checkboxContainer.textContent = 
+                    "Unable to load categories.";
+            }
+        }
+
+        // Load one page of searchable videos
+        async function loadVideosPage(reset = false) {
+
+            if (isLoadingVideos) {
+                return;
+            }
+
+            isLoadingVideos = true;
+
+            if (loadMoreButton) {
+                loadMoreButton.disabled = true;
+                loadMoreButton.textContent = "Loading...";
+            }
+
+            try {
+                if (reset) {
+                    currentPage = 0;
+                    totalPages = 0;
+
+                    videoSelect.replaceChildren();
+
+                    const defaultOption = document.createElement("option");
+                    defaultOption.value = "";
+                    defaultOption.textContent = "Select a music video";
+
+                    videoSelect.appendChild(defaultOption);
+                }
+
+                const params = new URLSearchParams({
+                    query: currentSearch,
+                    page: currentPage,
+                    size: 20
+                });
+
+                const result = await fetchData(
+                    `${API.videos}/search?${params.toString()}`
+                );
+
+                result.content.forEach(video => {
+
+                    const option = document.createElement("option");
+
+                    option.value = video.id;
+                    option.textContent = 
+                        `${video.title} - ${video.artist?.channelName || "Unknown artist"}`;
+
+                    videoSelect.appendChild(option);
+                });
+
+                totalPages = result.totalPages;
+
+                if (loadMoreButton) {
+                    loadMoreButton.style.display = 
+                        currentPage + 1 < totalPages ? "block" : "none";
+                }
+            } catch (error) {
+                console.error("Video search error:", error);
+
+                if (reset) {
+                    videoSelect.innerHTML = 
+                        '<option value="">Unable to load videos</option>'
+                }
+            } finally {
+                isLoadingVideos = false;
+
+                if (loadMoreButton) {
+                    loadMoreButton.disabled = false;
+                    loadMoreButton.textContent = "Load More Videos";
+                }
             }
         }
 
