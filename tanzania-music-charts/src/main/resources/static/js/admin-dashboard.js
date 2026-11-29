@@ -142,6 +142,25 @@ document.addEventListener("DOMContentLoaded", () => {
         return data;
     }
 
+    // Retrieve paginated API data
+    async function fetchPageData(url) {
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error(
+                `Request failed: ${url} (${response.status})`
+            );
+        }
+
+        const data = await response.json();
+
+        if (!data || !Array.isArray(data.content)) {
+            throw new Error(`Invalid paginated data returned from ${url}`);
+        }
+
+        return data;
+    }
+
     // Retrieve a single value from an API endpoint
     async function fetchValue(url) {
         const response = await fetch(url);
