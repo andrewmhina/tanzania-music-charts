@@ -965,68 +965,45 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        // Load videos and categories into the form
+        const searchInput = document.getElementById("categoryVideoSearch");
+        const loadMoreButton = document.getElementById("categoryVideoLoadMore");
+
+        let currentPage = 0;
+        let totalPages = 0;
+        let currentSearch = "";
+        let isLoadingVideos = false;
+
+        // Load categories and the first page of videos
         async function loadAssignmentOptions() {
 
             try {
-                const [videos, categories] = await Promise.all([
-                    fetchData(API.videos),
-                    fetchData(API.categories)
-                ]);
-
-                videoSelect.replaceChildren();
-
-                const defaultOption = document.createElement("option");
-                defaultOption.value = "";
-                defaultOption.textContent = "Select a music video";
-
-                videoSelect.appendChild(defaultOption);
-
-                videos.forEach(video => {
-                    const option = document.createElement("option");
-
-                    option.value = video.id;
-                    option.textContent =
-                        `${video.title} — ${video.artist?.channelName || "Unknown artist"}`;
-
-                    videoSelect.appendChild(option);
-                });
+                const categories = await fetchData(API.categories);
 
                 checkboxContainer.replaceChildren();
 
                 if (categories.length === 0) {
                     checkboxContainer.textContent = "No categories available.";
-                    return;
+                } else {
+                    categories.forEach(category => {
+
+                        const label = document.createElement("label");
+                        const checkbox = document.createElement("input");
+
+                        checkbox.type = "checkbox";
+                        checkbox.className = "video-category-checkbox"
+                        checkbox.value = category.id;
+
+                        label.appendChild(checkbox);
+                        label.appendChild(
+                            document.createTextNode(`${category.name}`)
+                        );
+
+                        checkboxContainer.appendChild(label);
+                        checkboxContainer.appendChild(
+                            document.createElement("br")
+                        );
+                    });
                 }
-
-                categories.forEach(category => {
-
-                    const label = document.createElement("label");
-                    const checkbox = document.createElement("input");
-
-                    checkbox.type = "checkbox";
-                    checkbox.className = "video-category-checkbox";
-                    checkbox.value = category.id;
-
-                    label.appendChild(checkbox);
-                    label.appendChild(
-                        document.createTextNode(` ${category.name}`)
-                    );
-
-                    checkboxContainer.appendChild(label);
-                    checkboxContainer.appendChild(
-                        document.createElement("br")
-                    );
-                });
-
-            } catch (error) {
-                console.error("Category assignment options error:", error);
-
-                videoSelect.innerHTML =
-                    '<option value="">Unable to load videos</option>';
-
-                checkboxContainer.textContent =
-                    "Unable to load categories.";
             }
         }
 
