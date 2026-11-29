@@ -53,4 +53,24 @@ public class VideoController {
     public void deleteVideo(@PathVariable Long id) {
         videoService.deleteVideo(id);
     }
+
+    // Search videos with pagination
+    @GetMapping("/search")
+    public Page<Video> searchVideos(
+        @RequestParam(defaultValue = "") String query,
+        @RequestParam(defaultValue = "0") int page,
+        @RequestParam(defaultValue = "20") int size
+    ) {
+        int safePage = Math.max(page, 0);
+        int safeSize = Math.min(Math.max(size, 1), 50);
+
+        return videoService.searchVideos(
+            query,
+            PageRequest.of(
+                safePage,
+                safeSize,
+                Sort.by(Sort.Direction.DESC, "id")
+            )
+        );
+    }
 }
