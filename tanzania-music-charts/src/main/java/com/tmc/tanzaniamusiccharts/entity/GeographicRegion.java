@@ -6,4 +6,17 @@ import jakarta.persistence.*;
 @Table(name = "geographic_regions")
 public class GeographicRegion {
     
+    @Id 
+    @GeneratedValue (strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column (name = "name", nullable = false)
+    private String name;
+
+    @Column (name = "region_type", nullable = false)
+    private String regionType;
+
+    @ManyToOne 
+    @JoinColumn (name = "parent_region_id")
+    private GeographicRegion parentRegion;
 }
