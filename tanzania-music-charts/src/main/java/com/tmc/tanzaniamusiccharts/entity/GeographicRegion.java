@@ -19,4 +19,18 @@ public class GeographicRegion {
     @ManyToOne 
     @JoinColumn (name = "parent_region_id")
     private GeographicRegion parentRegion;
+
+    // Default constructor
+    public GeographicRegion() {
+        
+    }
+
+    // Getters and Setters
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
 }
