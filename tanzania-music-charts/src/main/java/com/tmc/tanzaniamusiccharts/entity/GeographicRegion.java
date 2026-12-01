@@ -33,4 +33,28 @@ public class GeographicRegion {
     public void setId(Long id) {
         this.id = id;
     }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getRegionType() {
+        return regionType;
+    }
+
+    public void setRegionType(String regionType) {
+        this.regionType = regionType;
+    }
+
+    public GeographicRegion getParentRegion() {
+        return parentRegion;
+    }
+
+    public void setParentRegion(GeographicRegion parentRegion) {
+        this.parentRegion = parentRegion;
+    }
 }
