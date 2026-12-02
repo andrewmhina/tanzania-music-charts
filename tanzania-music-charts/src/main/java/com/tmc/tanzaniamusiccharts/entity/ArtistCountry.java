@@ -32,4 +32,29 @@ public class ArtistCountry {
             country.getId()
         );
     }
+
+    // Getters and Setters
+    public ArtistCountryId getId() {
+        return id;
+    }
+
+    public void setId(ArtistCountryId id) {
+        this.id = id;
+    }
+
+    public Artist getArtist() {
+        return artist;
+    }
+
+    public void setArtist(Artist artist) {
+        this.artist = artist;
+    }
+
+    public Country getCountry() {
+        return country;
+    }
+
+    public void setCountry(Country country) {
+        this.country = country;
+    }
 }
