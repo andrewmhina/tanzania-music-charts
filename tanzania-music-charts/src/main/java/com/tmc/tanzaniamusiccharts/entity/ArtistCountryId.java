@@ -8,4 +8,33 @@ import java.util.Objects;
 @Embeddable
 public class ArtistCountryId {
     
+    @Column(name = "artist_id")
+    private Long artistId;
+
+    @Column(name = "country_id")
+    private Long countryId;
+
+    public ArtistCountryId() {
+    }
+
+    public ArtistCountryId(Long artistId, Long countryId) {
+        this.artistId = artistId;
+        this.countryId = countryId;
+    }
+
+    public Long getArtistId() {
+        return artistId;
+    }
+
+    public void setArtistId(Long artistId) {
+        this.artistId = artistId;
+    }
+
+    public Long getCountryId() {
+        return countryId;
+    }
+
+    public void setCountryId(Long countryId) {
+        this.countryId = countryId;
+    }
 }
