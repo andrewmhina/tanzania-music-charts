@@ -18,4 +18,18 @@ public class ArtistCountry {
     @MapsId ("countryId")
     @JoinColumn(name = "country_id", nullable = false)
     private Country country;
+
+    // Default constructor
+    public ArtistCountry() {
+    }
+
+    // Constructor 
+    public ArtistCountry(Artist artist, Country country) {
+        this.artist = artist;
+        this.country = country;
+        this.id = new ArtistCountryId(
+            artist.getId(),
+            country.getId()
+        );
+    }
 }
