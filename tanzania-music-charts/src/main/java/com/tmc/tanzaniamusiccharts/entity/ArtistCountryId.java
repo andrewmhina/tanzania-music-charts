@@ -37,4 +37,20 @@ public class ArtistCountryId {
     public void setCountryId(Long countryId) {
         this.countryId = countryId;
     }
+
+    @Override 
+    public boolean equals(Object object) {
+        if (this == object) return true;
+        if (!(object instanceof ArtistCountryId)) return false;
+
+        ArtistCountryId that = (ArtistCountryId) object;
+
+        return Objects.equals(artistId, that.artistId)
+                && Objects.equals(countryId, that.countryId);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(artistId, countryId);
+    }
 }
